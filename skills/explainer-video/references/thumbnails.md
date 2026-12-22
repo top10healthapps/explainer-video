@@ -1,6 +1,6 @@
 # Thumbnails for Explainer Video
 
-Find the full checkout at `../../..` from this file or at `$HOME/.cache/doorlessai/explainer-video`. Use the **same checkout** for `docs/thumbnails/` and the script. If neither contains the gallery assets, provide a brief and five headline options and explain that rendering requires the full project. Do not bootstrap the video engine, run TTS, or install services for cover-only work.
+Find the full checkout at `../../..` from this file or at `$HOME/.cache/top10healthapps/explainer-video`. Use the **same checkout** for `docs/thumbnails/` and the script. If neither contains the gallery assets, provide a brief and five headline options and explain that rendering requires the full project. Do not bootstrap the video engine, run TTS, or install services for cover-only work.
 
 ## Choose a moment before choosing words
 

@@ -109,7 +109,7 @@
       const wh = isPortrait ? 390 : 340;
       const wx = (W - ww) * 0.5, wy = H * 0.5 - wh * 0.36;
       const ch = drawWindowChrome(ctx, stage, wx, wy, ww, wh, { title: "zsh — instant-launch", dark: true, radius: 22, accent: "#22D3EE" });
-      const fullCmd = "npx explainer-video vercel/ai --aspect both";
+      const fullCmd = "node core/cli.mjs vercel/ai --aspect both";
       const typed = fullCmd.slice(0, Math.floor(clamp(localT / 1.6, 0, 1) * fullCmd.length));
       stage.drawText(`$ ${typed}`, ch.contentX, ch.contentY + 38, {
         size: isPortrait ? 26 : 34, weight: 800, family: MONO, color: "#38BDF8", maxWidth: ch.contentW,
@@ -200,7 +200,7 @@
       stage.drawText("One hundred code-driven motion worlds.", W * 0.5, H * 0.51 + (1 - k) * 24, {
         size: isPortrait ? 44 : 58, weight: 400, style: "italic", family: SERIF, color: "#93C5FD", align: "center", maxWidth: safe.w - 32, alpha: k,
       });
-      stage.drawChip("$ npx explainer-video <your-github-repo>", W * 0.5, H * 0.66, {
+      stage.drawChip("$ node core/cli.mjs <your-github-repo>", W * 0.5, H * 0.66, {
         align: "center", bg: "rgba(9, 14, 28, 0.94)", border: "#38BDF8", color: "#FACC15", size: isPortrait ? 22 : 26, family: MONO, alpha: k,
       });
     }

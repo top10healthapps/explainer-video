@@ -37,7 +37,7 @@ the film executes a classic high-retention hook-shatter-proof-trophy arc at 82%�
 3. **Act 2 · 2×2 Maker Review Wall & Pulsing `▲ 1,940` Upvote Box (`10.0s–15.0s`)**
    - Dense 2×2 grid of `★★★★★` Maker Review Cards with colorful circular avatars pairs with a giant Coral Upvote Box pulsing on every spring beat.
 4. **Act 3 · `#1 PRODUCT OF THE DAY` Golden Laurel Trophy (`15.0s–20.0s`)**
-   - Metallic gold SVG laurel wreath crowns the `#1 PRODUCT OF THE DAY` Obsidian emblem and `npx explainer-video` launch URL amidst deterministic confetti.
+   - Metallic gold SVG laurel wreath crowns the `#1 PRODUCT OF THE DAY` Obsidian emblem and `node core/cli.mjs` launch URL amidst deterministic confetti.
 
 ## Dual-Aspect Layout Rules (`16:9` & `9:16`)
 - **Landscape (`1920×1080`)**:

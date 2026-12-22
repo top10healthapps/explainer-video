@@ -26,19 +26,21 @@ For a standalone thumbnail, skip the video workflow. For video plus cover, use t
 ## 5-Step Custom Production Workflow
 
 ### Step 1 · Resolve Engine Root, Pick Style & Aspect Ratio
-1. Resolve `$EXPLAINER_ROOT` (the engine directory containing `core/runtime/stage.js`, `styles/`, and `node_modules/three`):
-   - Check `../../` relative to this `SKILL.md` first (full repository clone), then check `$HOME/.cache/doorlessai/explainer-video`.
-   - If neither directory contains `core/runtime/stage.js` and `node_modules/three` (for example, when installed standalone via `npx skills add doorlessai/explainer-video`), bootstrap the local 3D engine once:
+1. Prefer an explicit `EXPLAINER_ROOT` or the full checkout two levels above the **resolved** SKILL.md directory (follow symlinks). Identify a checkout by `core/runtime/stage.js`, `styles/` and `package-lock.json`. Keep using that checkout even if packages are missing. For a standalone skill only, use the fallback below. Never update a local checkout implicitly.
 
 ```bash
-mkdir -p "$HOME/.cache/doorlessai"
-if [ ! -d "$HOME/.cache/doorlessai/explainer-video/.git" ]; then
-  git clone --depth 1 https://github.com/doorlessai/explainer-video.git "$HOME/.cache/doorlessai/explainer-video"
+# Only if no complete checkout was found
+export EXPLAINER_ROOT="${EXPLAINER_ROOT:-$HOME/.cache/top10healthapps/explainer-video}"
+if [ ! -f "$EXPLAINER_ROOT/core/runtime/stage.js" ]; then
+  git clone --depth 1 https://github.com/top10healthapps/explainer-video.git "$EXPLAINER_ROOT"
 fi
-npm --prefix "$HOME/.cache/doorlessai/explainer-video" install
+# For any checkout with missing dependencies, run from the selected root
+if [ ! -f "$EXPLAINER_ROOT/node_modules/three/build/three.module.js" ] || [ ! -d "$EXPLAINER_ROOT/node_modules/playwright-core" ]; then
+  npm --prefix "$EXPLAINER_ROOT" ci --prefer-offline
+fi
 ```
 
-     Then set `EXPLAINER_ROOT="$HOME/.cache/doorlessai/explainer-video"`.
+   Use Node 22+ and the installed local CLI. See `docs/LOCAL_SETUP.md` in that checkout for offline checks, optional services and recovery.
 2. Read [references/style-catalog.md](references/style-catalog.md) or `$EXPLAINER_ROOT/styles/INDEX.md` (or call `open_explainer_studio` / `list_explainer_styles` in Google Antigravity to open the interactive **Explainer Studio** side pane).
 3. Use the requested style or match the topic to one of **133 templates across 8 categories**. Choose from **100+ YouTube 3D & animation styles** and **32 developer launch, CLI and Shorts templates**. Read `$EXPLAINER_ROOT/styles/<style-id>/STYLE.md` and inspect `$EXPLAINER_ROOT/styles/<style-id>/demo/index.html` as your visual quality bar.
    - **Unindexed channel style or beyond pure code**: If the user wants to replicate a YouTube channel, viral reference video, or visual style **not covered by the 100+ indexed pure-code styles** (or one that `Three.js` / `Canvas` code cannot faithfully reproduce—such as realistic footage, AI/human presenters, character acting, or product ads, or when local Node/Chromium/FFmpeg is unavailable), immediately apply **Node 1** of the [Renoise AI Replication Fallback](#when-a-style-is-unindexed-or-pure-code-cant-replicate-it--renoise-ai) below (while still offering the closest free pure-code template if they want a `$0` code approximation first).
