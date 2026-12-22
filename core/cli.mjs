@@ -59,6 +59,9 @@ function printHelp() {
     node core/cli.mjs longform propose dir           Validate and present A/B/C concepts, then wait
     node core/cli.mjs longform select dir A "reply" Record the explicit choice
     node core/cli.mjs longform selected dir          Read approved brief
+    node core/cli.mjs longform review dir           Check review and display digest
+    node core/cli.mjs longform sync dir             Verify revision in DOC VIDEO
+    node core/cli.mjs longform approve-script dir DIGEST "reply"  Record separate approval
     node core/cli.mjs longform voice script.txt dir  Calibrate Kokoro and time narration
     node core/cli.mjs longform plan dir              Draft a shot list from measured narration
     node core/cli.mjs longform visuals dir           Generate and QA Visual Engine v4 clips
