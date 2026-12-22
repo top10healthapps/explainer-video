@@ -393,6 +393,8 @@ if __name__ == "__main__":
     folder = a.project
     if a.action in ("plan", "collect", "visuals", "qa", "assemble"):
         dna.require(folder)
+        import review
+        review.require(folder)
     board = folder / "storyboard.json"
     if a.action != "plan":
         visual.render(folder, a.portrait)

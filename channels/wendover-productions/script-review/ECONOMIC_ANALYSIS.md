@@ -1,0 +1,1 @@
+When relevant follow a shipment, distinguish documented legs from hypothetical ones, compare matched dates and units, list excluded fees, test sensitivity and identify who pays first versus eventual incidence. Separate total and marginal costs. Report uncertainty.

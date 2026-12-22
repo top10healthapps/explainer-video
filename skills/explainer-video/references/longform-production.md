@@ -1,5 +1,7 @@
 # Long-form production guide
 
+**DOC v3.1 takes precedence.** For every DOC style including previews, read channels/wendover-productions/script-review/SCRIPT_REVIEW.md first. Choose A/B/C, write, review and sync, then STOP for separate explicit script approval. Until then prohibit TTS, assets, ImageGen, footage acquisition, storyboarding, rendering and assembly. Apply Wendover storytelling only to its own profile. Visual Engine v4 starts after script approval.
+
 For spotlight-map-flyover-wendover-productions-30min read this guide before writing. Resolve symlinks on SKILL.md and go up two directories from the skill folder to the complete engine checkout. Use that copy for CLI, MCP, media and render work. The 24-second gallery preview is a framing test. It is never the documentary deliverable.
 
 ## Visual delivery
@@ -19,7 +21,7 @@ node core/cli.mjs longform select "$P" "$CHOICE" "$REPLY"
 node core/cli.mjs longform selected "$P"
 ```
 
-After selection, follow visual/VISUAL_DNA.md, including the built-in Codex ImageGen workflow. Do not convert proposal alternatives into a mandatory eight-beat script. The steps below now apply to the selected concept only.
+After script approval, follow visual/VISUAL_DNA.md, including the built-in Codex ImageGen workflow. Do not convert proposal alternatives into a mandatory eight-beat script. The steps below now apply to the selected concept only.
 
 ## Setup
 
@@ -35,12 +37,12 @@ Skip installed dependencies. Use Kokoro ONNX v1.0 model and matching voices from
 
 ## Workflow
 
-1. Read channels/wendover-productions/CHANNEL_DNA.md, channels/wendover-productions/V2.md and the referenced editorial guidance. Use the profile from styles/spotlight-map-flyover-wendover-productions-30min/production-profile.json. Work autonomously on research, script, review and visual production. Use original content and evidence. No sponsor. Choose a suitable structure. Record open questions, conclusions, sources and editorial decisions in the project folder.
-2. Copy templates/claims.json and templates/review.json from the style into a fresh project folder P. Complete the evidence ledger. Create P/narration.txt with optional pacing tags. Target 5,310 words and 27–33 minutes. Confirm all factual claims. The voice command writes measured speech and an estimated caption track into P. Check calibration, actual WPM and length before editing.
+1. Read channels/wendover-productions/CHANNEL_DNA.md, channels/wendover-productions/V2.md and the referenced editorial guidance. Use the profile from styles/spotlight-map-flyover-wendover-productions-30min/production-profile.json. Work autonomously between the two explicit approval steps. Start visual production only after script approval. Use original content and evidence. No sponsor. Choose a suitable structure. Record open questions, conclusions, sources and editorial decisions in the project folder.
+2. Copy templates/claims.json and templates/review.json from the style into a fresh project folder P. Complete the evidence ledger. Create P/script.txt with optional pacing tags. Target 5,310 words and 27–33 minutes. Confirm all factual claims. Complete the script review, verify Notion sync and wait for explicit approval. Only then run voice. The voice command writes measured speech and an estimated caption track into P. Check calibration, actual WPM and length before editing.
 3. Plan the board from measured narration. This command refuses to replace an existing board. Keep prior edits when revising narration. Match cues to independent visual beats, set chapter labels, claim references and specific English queries. Split or merge auto-generated rows to vary shot lengths. Every shot has precise start/end seconds and a category. The JSON board is authoritative, the CSV is a planning snapshot.
 
 ```sh
-node core/cli.mjs longform voice "$P/narration.txt" "$P"
+node core/cli.mjs longform voice "$P/script.txt" "$P"
 node core/cli.mjs longform plan "$P"
 node core/cli.mjs longform collect "$P" --limit 5
 ```

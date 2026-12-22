@@ -21,6 +21,9 @@ def render(script, dest):
     from dna import require
 
     require(dest)
+    import review
+    key = review.require(dest,script)
+    (dest/"voice-digest").unlink(missing_ok=True)
     dest.mkdir(parents=True, exist_ok=True)
     options = rt.SessionOptions()
     options.intra_op_num_threads = 3
@@ -114,6 +117,7 @@ def render(script, dest):
         captionTiming="estimated within spoken segments",
     )
     (dest / "voice-profile.json").write_text(json.dumps(result, indent=2))
+    (dest/"voice-digest").write_text(key)
     print(json.dumps(result))
 
 

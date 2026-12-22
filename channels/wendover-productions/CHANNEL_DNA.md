@@ -1,4 +1,6 @@
-# Wendover Productions · long-form editorial profile v3.0
+# Wendover Productions · long-form editorial profile v3.1
+
+**DOC v3.1 takes precedence.** For every DOC style including previews, read channels/wendover-productions/script-review/SCRIPT_REVIEW.md first. Choose A/B/C, write, review and sync, then STOP for separate explicit script approval. Until then prohibit TTS, assets, ImageGen, footage acquisition, storyboarding, rendering and assembly. Apply Wendover storytelling only to its own profile. Visual Engine v4 starts after script approval.
 
 Read [editorial identity](EDITORIAL_DNA.md), [POV](POV_DNA.md) and [Video DNA](video-dna/VIDEO_DNA_GENERATOR.md) first. Follow [approval](video-dna/APPROVAL_GATE.md) before production. The [evidence and edit contract](V2.md) still applies except where [v3 visuals](visual/VISUAL_DNA.md) supersede it. Review [script](qa/SCRIPT_QA.md), [visuals](qa/VISUAL_FIDELITY_QA.md) and [repetition](qa/REPETITION_QA.md) before export.
 

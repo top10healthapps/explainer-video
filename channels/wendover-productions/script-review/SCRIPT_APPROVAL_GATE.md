@@ -1,0 +1,3 @@
+# Two approvals
+Run review "$P" then sync "$P". Present the script, sources and ten-part review. STOP. No speech, images, footage, maps, preview or production before an explicit script decision. A concept choice, silence, score or earlier version cannot approve the text.
+After explicit approval only run approve-script "$P" "$DIGEST" "$VERBATIM_REPLY", then sync "$P" again before voice. The digest comes from review. Preserve approvals as operator records. Request changes → revise files, repeat review and sync. Use a fresh production folder for revised media, never reuse an earlier timeline. Report status from the latest revision, keeping Notion Status at Scripting pending approval.
