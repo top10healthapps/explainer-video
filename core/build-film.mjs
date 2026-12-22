@@ -9,6 +9,7 @@
  * 4. Renders deterministic H.264 MP4 + optional animated WebP + static poster.
  */
 
+import { longformStyle, runProduction } from "./longform/cli.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -130,6 +131,7 @@ export async function buildCompleteFilm({
 if (isDirectCliRun(import.meta.url)) {
   const args = process.argv.slice(2);
   if (!args.length || args.includes("--help")) {
+    console.log(`Documentary: node core/build-film.mjs ${longformStyle} --project <dir> [--preview]`);
     console.log(`Usage: node core/build-film.mjs <style-or-html> --out <film.mp4> [--aspect 16:9|9:16] [--fps 30] [--no-voice] [--webp <preview.webp>] [--poster <poster.webp>]`);
     process.exit(0);
   }
@@ -137,6 +139,13 @@ if (isDirectCliRun(import.meta.url)) {
     const i = args.indexOf(f);
     return i >= 0 && i + 1 < args.length ? args[i + 1] : d;
   };
+  if (args[0] === longformStyle && args.includes("--project")) {
+    const project = getOpt("--project");
+    if (!project) throw new Error("Expected a reviewed project folder");
+    runProduction(["assemble", project, ...(getOpt("--aspect") === "9:16" ? ["--portrait"] : []),
+      ...(args.includes("--preview") ? ["--preview"] : [])]);
+    process.exit(0);
+  }
   buildCompleteFilm({
     target: args[0],
     aspect: getOpt("--aspect", "16:9"),

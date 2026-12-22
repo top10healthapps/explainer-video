@@ -1,0 +1,18 @@
+# Wendover Productions · long-form editorial profile v1.0
+
+Use the observed narrative techniques to produce an original English documentary. The nine references describe patterns in published scripts. They provide neither a reusable voice nor an asset library. Write original narration and research new evidence.
+
+## Evidence boundary
+
+The corpus contains 35,302 English words over 11,919 seconds. Per-video rates range from 170.6 to 183.7 WPM, with an unweighted mean of 177.8 and a median of 178.8. Counts include sponsor reads. Eight transcripts are ASR paragraphs. The Hawaii sample has timing cues. None of the observed videos lasts 27 minutes. The extended length, shot budgets, pacing bands, soundtrack, visual mix and scoring thresholds are production choices. No audience analytics were used.
+
+## Editorial sequence
+
+1. Read RESEARCH_DNA and fill the research brief. Name the visible subject, question, mechanism, incentives, affected people and defensible conclusion. Seek contrary evidence.
+2. Read SCRIPT_DNA, HOOK_DNA and RETENTION_DNA. Choose an architecture and write the opening, point of reversal and ending as a unit. Test whether they change the audience's understanding.
+3. Use WRITING_DNA and LONGFORM_DNA to draft and revise. Keep fact IDs in the outline, away from speech. Resolve names and units before synthesis.
+4. Follow VOICE_DNA and SOUND_DNA. Lock measured narration before planning cuts.
+5. Use VISUAL_DNA, EDITING_DNA and FOOTAGE_DNA for shot selection. Check LICENSE_POLICY and source records. Drafts require an editor's review.
+6. Apply QA_RULES. Keep an evidence ledger, timing measurements, media credits and the review record with each production.
+
+See research/corpus-analysis.json for the reasoning behind each example and research/transcript-metrics.csv for measured values.

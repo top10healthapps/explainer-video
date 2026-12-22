@@ -16,9 +16,9 @@
 
 <br/>
 
-Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO ve Branch Education gibi kanallardan ilham alan stilleri keşfedin. `Three.js`, `WebGL` ve `Canvas` tabanlı **132 deterministik şablonun 32’si** geliştiricilere yönelik 3D ürün lansmanları, CLI demoları ve Shorts videoları içindir. **Claude Code**, **Codex**, **Antigravity** veya **Cursor** ile yerel olarak 1080p video oluşturun.
+Vox, Kurzgesagt, Fern, 3Blue1Brown, LEMMiNO ve Branch Education gibi kanallardan ilham alan stilleri keşfedin. `Three.js`, `WebGL` ve `Canvas` tabanlı **133 deterministik şablonun 32’si** geliştiricilere yönelik 3D ürün lansmanları, CLI demoları ve Shorts videoları içindir. **Claude Code**, **Codex**, **Antigravity** veya **Cursor** ile yerel olarak 1080p video oluşturun.
 
-[Hızlı Başlangıç](#quick-start) · [X’te Rehber](https://x.com/AveryRunsAI/status/2129862667384897708) · [132 Stil](#styles) · [SSS](#faq) · [Topluluk](#community)
+[Hızlı Başlangıç](#quick-start) · [X’te Rehber](https://x.com/AveryRunsAI/status/2129862667384897708) · [133 Stil](#styles) · [SSS](#faq) · [Topluluk](#community)
 
 [**▶ Sesli izle & 100+ stili canlı dene ↗**](https://doorlessai.github.io/explainer-video/?lang=tr)
 
@@ -217,7 +217,7 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 
 <a id="styles"></a>
 
-## Tam Katalog — 8 Koleksiyonda 132 Stil
+## Tam Katalog — 8 Koleksiyonda 133 Stil
 
 Tüm şablonlar **`16:9`** ve **`9:16`** formatlarını doğal destekler — önizlemeleri açmak için bir koleksiyona tıklayın:
 
@@ -652,7 +652,7 @@ Tüm şablonlar **`16:9`** ve **`9:16`** formatlarını doğal destekler — ön
 
 <a id="05-finance-maps"></a>
 <details>
-<summary><b>05 · Finans &amp; Dünya Haritası</b> &nbsp;<code>31 stil</code> &nbsp;<sub>@OverSimplified · @RealLifeLore · @johnnyharris</sub></summary>
+<summary><b>05 · Finans &amp; Dünya Haritası</b> &nbsp;<code>32 stil</code> &nbsp;<sub>@OverSimplified · @RealLifeLore · @johnnyharris</sub></summary>
 
 <br/>
 
@@ -884,7 +884,11 @@ Tüm şablonlar **`16:9`** ve **`9:16`** formatlarını doğal destekler — ön
       <sub>Two armies cross Europe for one carrot. A horse settles the dispute.</sub><br/>
       <sub>Inspired by <a href="https://www.youtube.com/@OverSimplified">@OverSimplified</a> (9.71M)</sub>
     </td>
-    <td width="50%"></td>
+    <td width="50%" valign="top">
+      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><img src="../../docs/cards/spotlight-map-flyover-wendover-productions-30min.webp" width="100%" alt="Dark Topographic Spotlight Map · Wendover Productions · 30 min" /></a><br/>
+      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><b>Dark Topographic Spotlight Map · Wendover Productions · 30 min</b></a><br/>
+      <sub>Investigate a system through primary evidence, original maps and licensed footage.</sub>
+    </td>
   </tr>
 </table>
 
@@ -1305,7 +1309,7 @@ Yes — MIT open-source with zero subscriptions. Every frame renders determinist
 <details open>
 <summary><b>How does it compare to AI video models (Sora/Runway) or Remotion/Manim?</b></summary>
 
-**AI video models** garble text, hallucinate numbers, and charge per retry. **Remotion & Manim** require building scenes from scratch. **`explainer-video`** equips your coding agent with 132 art-directed 3D & editorial worlds plus automated `readcheck` overlap QA — crisp typography, accurate data, and instant re-renders.
+**AI video models** garble text, hallucinate numbers, and charge per retry. **Remotion & Manim** require building scenes from scratch. **`explainer-video`** equips your coding agent with 133 art-directed 3D & editorial worlds plus automated `readcheck` overlap QA — crisp typography, accurate data, and instant re-renders.
 
 </details>
 
@@ -1326,7 +1330,7 @@ No. You pick a style ID and describe the topic; your agent writes the scene para
 <details>
 <summary><b>Does every style support both 16:9 horizontal and 9:16 vertical?</b></summary>
 
-Yes. All 132 templates support `16:9` (1920×1080) and `9:16` (1080×1920). The automated `readcheck` suite checks text bounds and collisions in both formats.
+Yes. All 133 templates support `16:9` (1920×1080) and `9:16` (1080×1920). The automated `readcheck` suite checks text bounds and collisions in both formats.
 
 </details>
 

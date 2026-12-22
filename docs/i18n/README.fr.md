@@ -16,9 +16,9 @@
 
 <br/>
 
-De Vox, Kurzgesagt et Fern à 3Blue1Brown, LEMMiNO et Branch Education, explorez **132 modèles déterministes** en `Three.js`, `WebGL` et `Canvas`. Les développeurs disposent de **32 modèles** pour les lancements en 3D, les démos en ligne de commande et les Shorts. Rendu local en 1080p avec **Claude Code**, **Codex**, **Antigravity** ou **Cursor**.
+De Vox, Kurzgesagt et Fern à 3Blue1Brown, LEMMiNO et Branch Education, explorez **133 modèles déterministes** en `Three.js`, `WebGL` et `Canvas`. Les développeurs disposent de **32 modèles** pour les lancements en 3D, les démos en ligne de commande et les Shorts. Rendu local en 1080p avec **Claude Code**, **Codex**, **Antigravity** ou **Cursor**.
 
-[Démarrage rapide](#quick-start) · [Guide sur X](https://x.com/AveryRunsAI/status/2129862667384897708) · [132 Styles](#styles) · [FAQ](#faq) · [Communauté](#community)
+[Démarrage rapide](#quick-start) · [Guide sur X](https://x.com/AveryRunsAI/status/2129862667384897708) · [133 Styles](#styles) · [FAQ](#faq) · [Communauté](#community)
 
 [**▶ Voir avec le son & tester 100+ styles en direct ↗**](https://doorlessai.github.io/explainer-video/?lang=fr)
 
@@ -217,7 +217,7 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 
 <a id="styles"></a>
 
-## Catalogue Complet — 132 Styles en 8 Collections
+## Catalogue Complet — 133 Styles en 8 Collections
 
 Chaque modèle s'adapte nativement au **`16:9`** et au **`9:16`** — cliquez sur une collection pour déplier les aperçus :
 
@@ -652,7 +652,7 @@ Chaque modèle s'adapte nativement au **`16:9`** et au **`9:16`** — cliquez su
 
 <a id="05-finance-maps"></a>
 <details>
-<summary><b>05 · Business &amp; Cartes</b> &nbsp;<code>31 styles</code> &nbsp;<sub>@OverSimplified · @RealLifeLore · @johnnyharris</sub></summary>
+<summary><b>05 · Business &amp; Cartes</b> &nbsp;<code>32 styles</code> &nbsp;<sub>@OverSimplified · @RealLifeLore · @johnnyharris</sub></summary>
 
 <br/>
 
@@ -884,7 +884,11 @@ Chaque modèle s'adapte nativement au **`16:9`** et au **`9:16`** — cliquez su
       <sub>Two armies cross Europe for one carrot. A horse settles the dispute.</sub><br/>
       <sub>Inspired by <a href="https://www.youtube.com/@OverSimplified">@OverSimplified</a> (9.71M)</sub>
     </td>
-    <td width="50%"></td>
+    <td width="50%" valign="top">
+      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><img src="../../docs/cards/spotlight-map-flyover-wendover-productions-30min.webp" width="100%" alt="Dark Topographic Spotlight Map · Wendover Productions · 30 min" /></a><br/>
+      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><b>Dark Topographic Spotlight Map · Wendover Productions · 30 min</b></a><br/>
+      <sub>Investigate a system through primary evidence, original maps and licensed footage.</sub>
+    </td>
   </tr>
 </table>
 
@@ -1305,7 +1309,7 @@ Yes — MIT open-source with zero subscriptions. Every frame renders determinist
 <details open>
 <summary><b>How does it compare to AI video models (Sora/Runway) or Remotion/Manim?</b></summary>
 
-**AI video models** garble text, hallucinate numbers, and charge per retry. **Remotion & Manim** require building scenes from scratch. **`explainer-video`** equips your coding agent with 132 art-directed 3D & editorial worlds plus automated `readcheck` overlap QA — crisp typography, accurate data, and instant re-renders.
+**AI video models** garble text, hallucinate numbers, and charge per retry. **Remotion & Manim** require building scenes from scratch. **`explainer-video`** equips your coding agent with 133 art-directed 3D & editorial worlds plus automated `readcheck` overlap QA — crisp typography, accurate data, and instant re-renders.
 
 </details>
 
@@ -1326,7 +1330,7 @@ No. You pick a style ID and describe the topic; your agent writes the scene para
 <details>
 <summary><b>Does every style support both 16:9 horizontal and 9:16 vertical?</b></summary>
 
-Yes. All 132 templates support `16:9` (1920×1080) and `9:16` (1080×1920). The automated `readcheck` suite checks text bounds and collisions in both formats.
+Yes. All 133 templates support `16:9` (1920×1080) and `9:16` (1080×1920). The automated `readcheck` suite checks text bounds and collisions in both formats.
 
 </details>
 

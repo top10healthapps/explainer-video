@@ -16,9 +16,9 @@
 
 <br/>
 
-涵盖 Vox、Kurzgesagt、Fern、3Blue1Brown、LEMMiNO、Branch Education 等频道画风。共 **132 款确定性模板**，含 **32 款开发者 3D 产品发布、命令行演示与 Shorts 模板**。基于 `Three.js`、`WebGL` 和 `Canvas`，可用 **Claude Code**、**Codex**、**Google Antigravity** 或 **Cursor** 在本地导出 1080p 视频。
+涵盖 Vox、Kurzgesagt、Fern、3Blue1Brown、LEMMiNO、Branch Education 等频道画风。共 **133 款确定性模板**，含 **32 款开发者 3D 产品发布、命令行演示与 Shorts 模板**。基于 `Three.js`、`WebGL` 和 `Canvas`，可用 **Claude Code**、**Codex**、**Google Antigravity** 或 **Cursor** 在本地导出 1080p 视频。
 
-[快速上手](#quick-start) · [X 教程](https://x.com/AveryRunsAI/status/2129862667384897708) · [132 款风格](#styles) · [常见问题](#faq) · [社区](#community)
+[快速上手](#quick-start) · [X 教程](https://x.com/AveryRunsAI/status/2129862667384897708) · [133 款风格](#styles) · [常见问题](#faq) · [社区](#community)
 
 [**▶ 开启声音看完整宣传片 & 在线试玩 100+ 款画风 ↗**](https://doorlessai.github.io/explainer-video/?lang=zh-CN)
 
@@ -217,9 +217,9 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 
 <a id="styles"></a>
 
-## 完整目录 — 8 大系列共 132 款纯代码风格
+## 完整目录 — 8 大系列共 133 款纯代码风格
 
-全部 132 款模板原生适配 **`16:9` 横屏** 与 **`9:16` 竖屏**——点击下方任意分类即可展开动图预览：
+全部 133 款模板原生适配 **`16:9` 横屏** 与 **`9:16` 竖屏**——点击下方任意分类即可展开动图预览：
 
 <a id="01-product-launch"></a>
 <details>
@@ -652,7 +652,7 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 
 <a id="05-finance-maps"></a>
 <details>
-<summary><b>05 · 商业拆解与全球地图</b> &nbsp;<code>31 款</code> &nbsp;<sub>@OverSimplified · @RealLifeLore · @johnnyharris</sub></summary>
+<summary><b>05 · 商业拆解与全球地图</b> &nbsp;<code>32 款</code> &nbsp;<sub>@OverSimplified · @RealLifeLore · @johnnyharris</sub></summary>
 
 <br/>
 
@@ -884,7 +884,11 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
       <sub>两军为最后一根胡萝卜远征，战马一口定胜负。</sub><br/>
       <sub>视觉对标 <a href="https://www.youtube.com/@OverSimplified">@OverSimplified</a>（9.71M 订阅）</sub>
     </td>
-    <td width="50%"></td>
+    <td width="50%" valign="top">
+      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><img src="../../docs/cards/spotlight-map-flyover-wendover-productions-30min.webp" width="100%" alt="暗黑地形图 · Wendover Productions · 30 分钟" /></a><br/>
+      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><b>暗黑地形图 · Wendover Productions · 30 分钟</b></a><br/>
+      <sub>借助原始资料、原创地图与授权影像讲述系统背后的故事。</sub>
+    </td>
   </tr>
 </table>
 
@@ -1305,7 +1309,7 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 <details open>
 <summary><b>它和 AI 视频大模型（Sora/可灵）或手写 Remotion/Manim 有什么区别？</b></summary>
 
-**AI 视频模型**遇到价格数字、代码图表与中英排版极易乱码且抽卡昂贵；**Remotion / Manim** 需要从零手写大量脚手架。**`explainer-video`** 直接为 Agent 预置 132 座艺术指导级三维与社论动效世界，自带 `readcheck` 防遮挡质检——文字锐利精准，改词秒级重渲。
+**AI 视频模型**遇到价格数字、代码图表与中英排版极易乱码且抽卡昂贵；**Remotion / Manim** 需要从零手写大量脚手架。**`explainer-video`** 直接为 Agent 预置 133 座艺术指导级三维与社论动效世界，自带 `readcheck` 防遮挡质检——文字锐利精准，改词秒级重渲。
 
 </details>
 
@@ -1326,7 +1330,7 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 <details>
 <summary><b>横屏 16:9 和竖屏 9:16 都原生支持吗？</b></summary>
 
-全部 132 款模板均支持 `16:9`（1920×1080）和 `9:16`（1080×1920）。`readcheck` 会自动检查两种画幅的文字越界和重叠问题。
+全部 133 款模板均支持 `16:9`（1920×1080）和 `9:16`（1080×1920）。`readcheck` 会自动检查两种画幅的文字越界和重叠问题。
 
 </details>
 

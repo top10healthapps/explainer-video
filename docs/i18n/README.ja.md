@@ -16,9 +16,9 @@
 
 <br/>
 
-Vox、Kurzgesagt、Fern、3Blue1Brown、LEMMiNO、Branch Education などのスタイルに対応。`Three.js`・`WebGL`・`Canvas` で実装した **全 132 種の決定論的テンプレート**には、開発者向けの 3D 製品発表、CLI デモ、ショート動画用の **32 種**も含まれます。**Claude Code**・**Codex**・**Antigravity**・**Cursor** でローカルから 1080p 動画を書き出せます。
+Vox、Kurzgesagt、Fern、3Blue1Brown、LEMMiNO、Branch Education などのスタイルに対応。`Three.js`・`WebGL`・`Canvas` で実装した **全 133 種の決定論的テンプレート**には、開発者向けの 3D 製品発表、CLI デモ、ショート動画用の **32 種**も含まれます。**Claude Code**・**Codex**・**Antigravity**・**Cursor** でローカルから 1080p 動画を書き出せます。
 
-[クイックスタート](#quick-start) · [Xのガイド](https://x.com/AveryRunsAI/status/2129862667384897708) · [全132スタイル](#styles) · [FAQ](#faq) · [コミュニティ](#community)
+[クイックスタート](#quick-start) · [Xのガイド](https://x.com/AveryRunsAI/status/2129862667384897708) · [全133スタイル](#styles) · [FAQ](#faq) · [コミュニティ](#community)
 
 [**▶ 音声付きで視聴 & 100+ スタイルをライブ体験 ↗**](https://doorlessai.github.io/explainer-video/?lang=ja)
 
@@ -217,7 +217,7 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 
 <a id="styles"></a>
 
-## 全132スタイル一覧（8コレクション）
+## 全133スタイル一覧（8コレクション）
 
 すべて **`16:9`**・**`9:16`** 両対応——下のカテゴリーをクリックしてプレビューを展開：
 
@@ -652,7 +652,7 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
 
 <a id="05-finance-maps"></a>
 <details>
-<summary><b>05 · ビジネス・世界地図</b> &nbsp;<code>31 件</code> &nbsp;<sub>@OverSimplified · @RealLifeLore · @johnnyharris</sub></summary>
+<summary><b>05 · ビジネス・世界地図</b> &nbsp;<code>32 件</code> &nbsp;<sub>@OverSimplified · @RealLifeLore · @johnnyharris</sub></summary>
 
 <br/>
 
@@ -884,7 +884,11 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
       <sub>Two armies cross Europe for one carrot. A horse settles the dispute.</sub><br/>
       <sub>Inspired by <a href="https://www.youtube.com/@OverSimplified">@OverSimplified</a> (9.71M)</sub>
     </td>
-    <td width="50%"></td>
+    <td width="50%" valign="top">
+      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><img src="../../docs/cards/spotlight-map-flyover-wendover-productions-30min.webp" width="100%" alt="Dark Topographic Spotlight Map · Wendover Productions · 30 min" /></a><br/>
+      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><b>Dark Topographic Spotlight Map · Wendover Productions · 30 min</b></a><br/>
+      <sub>Investigate a system through primary evidence, original maps and licensed footage.</sub>
+    </td>
   </tr>
 </table>
 
@@ -1305,7 +1309,7 @@ Yes — MIT open-source with zero subscriptions. Every frame renders determinist
 <details open>
 <summary><b>How does it compare to AI video models (Sora/Runway) or Remotion/Manim?</b></summary>
 
-**AI video models** garble text, hallucinate numbers, and charge per retry. **Remotion & Manim** require building scenes from scratch. **`explainer-video`** equips your coding agent with 132 art-directed 3D & editorial worlds plus automated `readcheck` overlap QA — crisp typography, accurate data, and instant re-renders.
+**AI video models** garble text, hallucinate numbers, and charge per retry. **Remotion & Manim** require building scenes from scratch. **`explainer-video`** equips your coding agent with 133 art-directed 3D & editorial worlds plus automated `readcheck` overlap QA — crisp typography, accurate data, and instant re-renders.
 
 </details>
 
@@ -1326,7 +1330,7 @@ No. You pick a style ID and describe the topic; your agent writes the scene para
 <details>
 <summary><b>Does every style support both 16:9 horizontal and 9:16 vertical?</b></summary>
 
-Yes. All 132 templates support `16:9` (1920×1080) and `9:16` (1080×1920). The automated `readcheck` suite checks text bounds and collisions in both formats.
+Yes. All 133 templates support `16:9` (1920×1080) and `9:16` (1080×1920). The automated `readcheck` suite checks text bounds and collisions in both formats.
 
 </details>
 

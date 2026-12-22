@@ -1,0 +1,68 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>The missed sailing • documentary preview</title>
+<script type="module">
+import { ExplainerStage } from "/core/runtime/stage.js";
+const stage = new ExplainerStage({
+  id:"spotlight-map-flyover-wendover-productions-30min", title:"The missed sailing",
+  duration:24, fps:30, bgm:"docu_drone",
+  narration:"Two trucks pull up at the same port, just twenty minutes apart. The first arrives ten minutes before noon. The second arrives ten minutes after. Suppose the cargo gate closes at noon, and the next sailing is three days away. At the store, those twenty minutes have become seventy-two hours.",
+  chapters:["The gate","The cutoff","The crossing","The next sailing"].map((title,i)=>({title,start:i*6,end:i*6+6})),
+  events:[{t:6,sfx:"click"},{t:12,sfx:"whoosh"},{t:18,sfx:"radar_ping"}]
+});
+const amber="#ffbf3b", ice="#7ae5ec";
+stage.start((t,s)=>{
+  const {ctx:c,W,H,safe,isPortrait:P}=s;
+  const scene=Math.floor(t/6)%4, u=t%6/6;
+  c.fillStyle="#051628"; c.fillRect(0,0,W,H);
+  c.save(); c.translate(W/2,H/2); c.scale(P?.81:1,P?.81:1);
+  const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)};
+  const line=(x,y,X,Y,color,w)=>{c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=color;c.lineWidth=w;c.stroke()};
+  if(scene===0){
+    c.scale(.89+u*.11,.89+u*.11);
+    rect(-1300,-280,2600,560,"#203748");
+    for(let i=-12;i<12;i++)rect(120*i-80*u,0,64,6,"#78909a");
+    for(let i=0;i<2;i++){
+      const x=-515+Math.min(1,u*1.6)*(i?383:628), y=i*260-180;
+      rect(x,y,350,103,"#091522");rect(x,y,265,96,i?ice:amber);
+      for(let j=6;j<260;j+=11)rect(x+j,y+4,4,88,"#00132144");
+      rect(x+274,y+5,64,86,"#ecf0e9");rect(x+317,y+10,12,76,"#112738");
+    }
+    line(500,-280,500,280,amber,14);
+  }else if(scene===1){
+    for(let j=0;j<60;j++){
+      c.rotate(Math.PI/30);rect(-3,-260,6,j%5?13:32,j%5?"#658190":ice);
+    }
+    const a=(u-.5)*Math.PI*2/3;
+    line(0,0,224*Math.sin(a),-224*Math.cos(a),amber,12);
+    line(0,0,65*Math.sin(a/12),-150,ice,17);
+  }else{
+    const p=scene===2?u:1;
+    c.scale(.92+.12*u,.92+.12*u);
+    for(const sign of [-1,1]){
+      c.save();c.translate(395*sign,sign*125);
+      for(let j=18;j>=0;j--){
+        c.beginPath();
+        for(let i=0;i<=180;i++){
+          const a=i*Math.PI/90, r=(35+j*12)*(1+.1*Math.sin(a*5)+.04*Math.sin(11*a+sign));
+          c.lineTo(Math.cos(a)*r*.84,Math.sin(a)*r);
+        }
+        c.closePath();c.fillStyle=j>10?"#092940":j>6?"#136063":"#26706b";c.fill();
+        c.strokeStyle=j>10?"#10405c":"#498d7c";c.stroke();
+      }
+      c.restore();
+    }
+    const path=q=>[-275+550*q,-125+250*q+68*Math.sin(Math.PI*q)];
+    const [x,y]=path(p), g=c.createRadialGradient(x,y,0,x,y,210);
+    g.addColorStop(0,"#ffb938a0");g.addColorStop(1,"#ffb93800");rect(x-210,y-210,420,420,g);
+    c.beginPath(); for(let i=0;i<=100;i++)c.lineTo(...path(p*i/100));
+    c.lineWidth=7;c.strokeStyle=amber;c.stroke();rect(x-11,y-11,22,22,"white");
+    if(scene===3)for(let j=0;j<3;j++)rect(-225+j*155,270,133,18,u*3>=j?amber:"#275472");
+  }
+  c.restore();
+  const title=["TWO TRUCKS",u<.5?"11:50 AM":"12:10 PM","ONE SAILING","72 HOURS"][scene];
+  const detail=["20 MINUTES APART","NOON CUTOFF","ILLUSTRATIVE ROUTE","UNTIL DEPARTURE"][scene];
+  s.drawText(title,safe.left+12,safe.top+122,{size:P?94:108,weight:900,color:"#ffffff",role:"title"});
+  s.drawText(detail,safe.left+12,safe.bottom-30,{size:P?57:65,weight:800,color:amber,role:"label"});
+});
+</script>

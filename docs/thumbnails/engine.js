@@ -18,7 +18,10 @@ const layouts=[
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]))
 const clamp=(n,a,b,d)=>Number.isFinite(+n)?Math.max(a,Math.min(b,+n)):d
 const theme=(n)=>layouts[Number(n)-1]||layouts[0]
-const find=s=>(root.ThumbCases||[]).find(x=>x.slug===s||x.no===s||x.id===Number(s))
+const find=s=>{
+ const slug=s==='spotlight-map-flyover-wendover-productions-30min'?'spotlight-map-flyover':s
+ return (root.ThumbCases||[]).find(x=>x.slug===slug||x.no===s||x.id===Number(s))
+}
 const clean=s=>String(s??'').trim().replace(/[\u0000-\u001f]/g,' ').replace(/\s+/g,' ')
 function suggest(topic,evidence=''){
  const key=clean(topic),zh=/[\u3400-\u9fff]/.test(key)

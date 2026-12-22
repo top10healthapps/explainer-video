@@ -1,0 +1,50 @@
+{
+  "method": "English whitespace tokens including sponsor. Full runtime denominator. Count but/yet/however in first 500 tokens. ASR and punctuation are approximate.",
+  "observations": [
+    {
+      "id": "JrO_tvMjqjo",
+      "hook": "Everyday paradox",
+      "turn": "A familiar grocery shelf leads to shipping costs, concentration risk and historic food production."
+    },
+    {
+      "id": "PXuQ5ZEBfTA",
+      "hook": "Expectation reversal",
+      "turn": "Test the resource curse against institutions, then consider risks to diamond demand."
+    },
+    {
+      "id": "gLkbK8h_9fc",
+      "hook": "Historical reversal",
+      "turn": "Contrast an opening ceremony with missed operating opportunities."
+    },
+    {
+      "id": "HDfFSvCD8j0",
+      "hook": "Geographic observation",
+      "turn": "Airport crowding leads to credit-card economics and the incentives of issuers."
+    },
+    {
+      "id": "2NK0wBBZZ24",
+      "hook": "Promise versus reality",
+      "turn": "Follow a dated voter promise through engineering and land decisions."
+    },
+    {
+      "id": "uyCqyj-MDNg",
+      "hook": "Landmark in crisis",
+      "turn": "Move from damage at a recognizable park to recurrent maintenance pressure."
+    },
+    {
+      "id": "iJuGkwA7S1c",
+      "hook": "Incident reconstruction",
+      "turn": "Pause the incident to explain defense layers and return to their failure."
+    },
+    {
+      "id": "AL57dSIXqBM",
+      "hook": "Hidden danger",
+      "turn": "Connect an ordinary lakeside community to aging infrastructure and disincentives."
+    },
+    {
+      "id": "vIGub9r4a2o",
+      "hook": "Institutional contradiction",
+      "turn": "Compare formal territorial status with control, displacement and self-determination."
+    }
+  ]
+}

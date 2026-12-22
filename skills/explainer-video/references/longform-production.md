@@ -1,0 +1,54 @@
+# Long-form production guide
+
+For spotlight-map-flyover-wendover-productions-30min read this guide before writing. Resolve symlinks on SKILL.md and go up two directories from the skill folder to the complete engine checkout. Use that copy for CLI, MCP, media and render work. The 24-second gallery preview is a framing test. It is never the documentary deliverable.
+
+## Setup
+
+Use Node 22+, Python 3.11, curl, FFmpeg and ffprobe. Run from the repository. Use a project folder outside tracked directories. Keep secrets in the environment. Do not publish local files, tokens, footage, private transcripts or scripts.
+
+```sh
+npm ci
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r core/longform/requirements.txt
+```
+
+Skip installed dependencies. Use Kokoro ONNX v1.0 model and matching voices from https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 in .venv/model.onnx and .venv/voices.bin or set KOKORO_MODEL and KOKORO_VOICES. KOKORO_PYTHON and KOKORO_VOICE override the voice interpreter and speaker. Keep the normal engine Python for render checks. On the configured Mac use the available .venv/bin/node when the shell defaults to Node 18, with PATH="$PWD/.venv/bin:$PATH" and EXPLAINER_PYTHON set to the original Python with NumPy, SciPy and Pillow before changing PATH.
+
+## Workflow
+
+1. Read channels/wendover-productions/CHANNEL_DNA.md and the referenced editorial guidance. Use the profile from styles/spotlight-map-flyover-wendover-productions-30min/production-profile.json. Work autonomously on research, script, review and visual production. Use original content and evidence. No sponsor. Choose a suitable structure. Record open questions, conclusions, sources and editorial decisions in the project folder.
+2. Copy templates/claims.json and templates/review.json from the style into a fresh project folder P. Complete the evidence ledger. Create P/narration.txt with optional pacing tags. Target 5,310 words and 27–33 minutes. Confirm all factual claims. The voice command writes measured speech and an estimated caption track into P. Check calibration, actual WPM and length before editing.
+3. Plan the board from measured narration. This command refuses to replace an existing board. Keep prior edits when revising narration. Match cues to independent visual beats, set chapter labels, claim references and specific English queries. Split or merge auto-generated rows to vary shot lengths. Every shot has precise start/end seconds and a category. The JSON board is authoritative, the CSV is a planning snapshot.
+
+```sh
+node core/cli.mjs longform voice "$P/narration.txt" "$P"
+node core/cli.mjs longform plan "$P"
+node core/cli.mjs longform collect "$P" --limit 5
+```
+
+4. In hybrid mode collect in targeted batches. Inspect candidates and replace low-quality or ambiguous results. Change kind to simulation or another visual for unresolved rows after a failed search. In pure-code mode skip collection. Author missing graphics and maps with the base skill workflow. Use deterministic motion, native aspect layouts and registered labels. Run readcheck on each HTML scene in both aspects, then render each shot as a video clip. For each board row provide either a project-relative file and offset in seconds or a library asset hash and offset. Inspect selected intervals and verify rights, context, credits, resolution and watermarks. Set approved only after review. Record reuseReason for any repeated file. Do not repurpose source channel footage.
+5. Follow the scorecard. Complete review.json based on actual inspection. Add optional project-length underscore.wav including licensed music and Foley. Check captions.srt against narration. Export and review the encoded file, chapter boundaries and credits. A failed QA result triggers revision.
+
+```sh
+node core/cli.mjs longform qa "$P"
+node core/build-film.mjs spotlight-map-flyover-wendover-productions-30min --project "$P"
+```
+
+The equivalent assembler command is node core/cli.mjs longform assemble "$P". Add --portrait for native portrait assets. The explicit --preview option exports only preview.mp4 and skips full-length editorial gates. Do not use it to pass final QA. The assembler checks clips, normalizes frame dimensions, muxes captions, ducks music and exports outputs/documentary.mp4. Local footage use generates attribution files. Add separately sourced visuals and audio to credits as needed.
+
+## Shared footage for any style
+
+Read channels/wendover-productions/FOOTAGE_DNA.md, FOOTAGE_SOURCES.md and LICENSE_POLICY.md. Default mount is /Volumes/Extreme SSD/YOUTUBE/FOOTAGE-LIBRARY. Set FOOTAGE_ROOT to change it. Initialization refuses to simulate an absent volume. Repository and local workspaces never store a copy of the library. Check item rights and source policies before use. Keys are optional environment variables PEXELS_API_KEY, PIXABAY_API_KEY and DVIDS_API_KEY. Use only for specific editorial needs.
+
+```sh
+node core/cli.mjs footage init
+node core/cli.mjs footage search "container ship" --providers wikimedia,archive
+node core/cli.mjs footage fetch "container ship" --category Maritime --min-height 1080
+node core/cli.mjs footage list
+node core/cli.mjs footage import local.mp4 --metadata rights.json --category Maritime
+node core/cli.mjs footage cleared --metadata reviewed-candidate.json --category Historical
+node core/cli.mjs footage extract "$HASH" --start 2 --end 7 --out shot.mp4 --project project-id
+node core/cli.mjs footage credits --project project-id --out credits
+```
+
+Search returns a matching indexed asset before requesting providers. Fetch exits 2 when no eligible match is available. For cleared use a single reviewed search-result object, retain provider and URLs and attach reviewed=true, documented license label and license_url evidence. No unattended paid downloads. Search requests are cached for 24 hours. Only short-listed files of up to 512 MiB are fetched. Cache, thumbnails, SQLite, usage and credit records stay on the selected drive. The library is private to the editor.

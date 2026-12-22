@@ -12,6 +12,7 @@
  *   npx explainer-video studio
  */
 
+import { runProduction } from "./longform/cli.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
@@ -54,6 +55,12 @@ function printHelp() {
     npx explainer-video <repo> --voice                  Add neural TTS voiceover + .srt subtitles
 
   STUDIO & ENGINE COMMANDS:
+    npx explainer-video footage search "ocean waves"   Find local and licensed stock candidates
+    npx explainer-video longform voice script.txt dir  Calibrate Kokoro and time narration
+    npx explainer-video longform plan dir              Draft a shot list from measured narration
+    npx explainer-video longform collect dir           Collect candidate footage for review
+    npx explainer-video longform qa dir                Validate the approved edit
+    npx explainer-video longform assemble dir          Export the reviewed film
     npx explainer-video list                            List all ${styles.length} deterministic templates (${groupByStation(styles).length} categories)
     npx explainer-video render <style-id> --out a.mp4   Render any of the ${styles.length} templates or custom HTML
     npx explainer-video studio [--port 4173]            Launch local interactive gallery & live stage
@@ -142,6 +149,8 @@ async function main() {
   }
 
   const sub = args[0];
+  if (sub === "footage") return runProduction(args);
+  if (sub === "longform") return runProduction(args.slice(1));
 
   if (sub === "list" || sub === "ls") {
     await runList();
