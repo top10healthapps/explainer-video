@@ -1,0 +1,6 @@
+{
+  "engine":"kokoro-onnx", "voice":"am_michael", "alternates":["am_fenrir","am_puck"],
+  "lang":"en-us", "targetWpm":177, "range":[170,185], "autoCalibrate":true,
+  "calibrationWords":300, "maxTimeStretchPercent":3,
+  "delivery":"Conversational US documentary narration, restrained emphasis, natural pitch"
+}

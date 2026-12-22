@@ -1,0 +1,5 @@
+# Choosing an opening
+
+Choose one entry from research/corpus-analysis.json. Everyday paradox pairs a familiar object with improbable geography. Expectation reversal tests an established prediction against an outlier. Historical reversal contrasts a ceremony with later outcomes. Geographic observation reveals an unexpected cluster. Promise versus reality compares dated commitments with delivery. Landmark in crisis places a public symbol under pressure. Incident reconstruction opens on a documented time and place. Hidden danger finds an ordinary scene beside a consequential risk. Institutional contradiction checks a formal description against on-the-ground control.
+
+Show the first clue by 3.5 seconds. Establish what is ordinary within 30 seconds, surface a complication by 60 seconds and orient the viewer to the central question within 90–150 seconds. These are editing targets. Do not conceal urgent context or imply a false cause for suspense. Avoid greetings and generic hypothetical openings.

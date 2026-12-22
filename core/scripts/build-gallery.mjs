@@ -1642,7 +1642,7 @@ ${hreflangs}
           const channel = s.benchmarkChannel;
           if (channel && [channel.name, channel.handle].some((v) => v.toLowerCase().includes(channelQuery))) return true;
           if (q.startsWith("@")) return false;
-          const item = coverIndex.get(s.id);
+          const item = coverIndex.get(s.baseStyle || s.id);
           return [item?.no, item?.topic, ...(item?.hooks || []), s.id, s.titleEn, s.titleZh, s.taglineEn, s.taglineZh, s.stationTitleEn, s.stationTitleZh, ...(s.tech || [])]
             .join(" ")
             .toLowerCase()
@@ -1676,7 +1676,7 @@ ${hreflangs}
 
       const visibleCovers = [];
       matched.forEach((s) => {
-        const item = coverIndex.get(s.id);
+        const item = coverIndex.get(s.baseStyle || s.id);
         if (covers && item) {
           grid.appendChild(coversUI.tile(visibleCovers, item, zh ? item.topic : s.titleEn));
           return;
@@ -1769,7 +1769,7 @@ ${hreflangs}
       const zh = isZh();
       document.getElementById("m-title").textContent = zh ? s.titleZh : s.titleEn;
       document.getElementById("m-slug").textContent = s.id;
-      const thumb = (window.ThumbCases || []).find((item) => item.slug === s.id);
+      const thumb = (window.ThumbCases || []).find((item) => item.slug === (s.baseStyle || s.id));
       const cover = document.getElementById("m-cover");
       cover.hidden = !thumb || state.isTrailerModal;
       if (!cover.hidden) {

@@ -1,6 +1,6 @@
 # Style Index · 100+ YouTube 3D & Animation Styles and Developer 3D Launches
 
-> **132 deterministic templates across 8 categories**. Render **16:9 YouTube** and **9:16 Shorts** in pure code at **$0 AI generation cost**. Generated from `styles/*/style.json`.
+> **133 deterministic templates across 8 categories**. Render **16:9 YouTube** and **9:16 Shorts** in pure code at **$0 AI generation cost**. Generated from `styles/*/style.json`.
 
 ## 01 · Product & App Showcases (产品揭幕与独立开发)
 
@@ -110,6 +110,7 @@
 | 82 | [`eastory-frontline-map`](../../../styles/eastory-frontline-map/STYLE.md) | **Animated Frontline War Map**<br>动态战线与兵团推进地图 | *The Eastern Front, 22 June – 13 July 1944* | Historical campaign maps, Territorial change over time | `docu_drone` | @eastory |
 | 83 | [`geohistory-map-chronicle`](../../../styles/geohistory-map-chronicle/STYLE.md) | **Flat Atlas & Border Timelapse**<br>平面历史版图演变图 | *German Reunification, 1989–1990* | Border changes, Diplomatic history | `docu_drone` | @GeoHistory (1.04M) |
 | 84 | [`oversimplified-history-stage`](../../../styles/oversimplified-history-stage/STYLE.md) | **Comic Character & Map History**<br>Q版卡通趣味历史地图 | *The War of the Last Carrot* | History spoofs, Animated campaign maps | `editorial_pulse` | @OverSimplified (9.71M) |
+| 133 | [`spotlight-map-flyover-wendover-productions-30min`](../../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md) | **Dark Topographic Spotlight Map · Wendover Productions · 30 min**<br>暗黑地形图 · Wendover Productions · 30 分钟 | *The missed sailing · 24s preview* | Long-form documentary, Transport and policy | `docu_drone` | - |
 
 ## 06 · How Things Work & 3D Cutaways (万物原理与三维视觉奇观)
 

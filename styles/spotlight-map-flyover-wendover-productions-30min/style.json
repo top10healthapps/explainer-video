@@ -1,0 +1,49 @@
+{
+  "station": "05-finance-maps",
+  "stationTitleEn": "Business, Money & Global Maps",
+  "stationTitleZh": "商业拆解、财富逻辑与全球地图",
+  "palette": [
+    "#061827",
+    "#137384",
+    "#55DDD3",
+    "#FFC134",
+    "#FA4939",
+    "#FFFDF6",
+    "#050506"
+  ],
+  "bgm": "docu_drone",
+  "supports": [
+    "16:9",
+    "9:16"
+  ],
+  "fps": 30,
+  "duration": 24,
+  "id": "spotlight-map-flyover-wendover-productions-30min",
+  "order": 133,
+  "version": "1.0.0",
+  "baseStyle": "spotlight-map-flyover",
+  "channelProfile": "wendover-productions",
+  "category": "longform-documentary",
+  "productionProfile": "production-profile.json",
+  "titleEn": "Dark Topographic Spotlight Map · Wendover Productions · 30 min",
+  "titleZh": "暗黑地形图 · Wendover Productions · 30 分钟",
+  "taglineEn": "Investigate a system through primary evidence, original maps and licensed footage.",
+  "taglineZh": "借助原始资料、原创地图与授权影像讲述系统背后的故事。",
+  "bestForEn": [
+    "Long-form documentary",
+    "Transport and policy"
+  ],
+  "bestForZh": [
+    "长篇纪录片",
+    "运输与政策"
+  ],
+  "demoTitleEn": "The missed sailing · 24s preview",
+  "demoTitleZh": "错过的航次 · 24秒预览",
+  "tech": [
+    "Canvas",
+    "Calibrated narration",
+    "Footage library"
+  ],
+  "featured": false,
+  "darkHorses": []
+}

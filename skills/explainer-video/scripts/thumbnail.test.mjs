@@ -79,7 +79,14 @@ test('014 uses three matching shots and independent editable headlines',async()=
 test('One finished image, five hooks, three frames and three layouts for every video',async()=>{
  assert.equal(ThumbCases.length,132)
  assert.equal(new Set(ThumbCases.map(x=>x.no)).size,132)
- assert.deepEqual(ThumbCases.map(x=>x.slug).sort(),EXPLAINER_GALLERY_DATA.styles.map(x=>x.id).sort())
+ const all=EXPLAINER_GALLERY_DATA.styles
+ assert.equal(all.length,133)
+ assert.deepEqual(ThumbCases.map(x=>x.slug).sort(),all.filter(x=>!x.baseStyle).map(x=>x.id).sort())
+ for(const profile of all.filter(x=>x.baseStyle)){
+  const base=ThumbCases.find(t=>t.slug===profile.baseStyle)
+  assert(base)
+  assert.equal(E.plan({case:profile.id},[]).no,base.no)
+ }
  const chosen=new Set()
  for(const t of ThumbCases){
   assert(existsSync(resolve(dir,t.file))&&existsSync(resolve(dir,t.proof)))

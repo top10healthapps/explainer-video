@@ -4377,6 +4377,55 @@ window.EXPLAINER_GALLERY_DATA = {
             "referenceTitle": "The Napoleonic Wars - OverSimplified (Part 2)"
           },
           "order": 84
+        },
+        {
+          "station": "05-finance-maps",
+          "stationTitleEn": "Business, Money & Global Maps",
+          "stationTitleZh": "商业拆解、财富逻辑与全球地图",
+          "palette": [
+            "#061827",
+            "#137384",
+            "#55DDD3",
+            "#FFC134",
+            "#FA4939",
+            "#FFFDF6",
+            "#050506"
+          ],
+          "bgm": "docu_drone",
+          "supports": [
+            "16:9",
+            "9:16"
+          ],
+          "fps": 30,
+          "duration": 24,
+          "id": "spotlight-map-flyover-wendover-productions-30min",
+          "order": 133,
+          "version": "1.0.0",
+          "baseStyle": "spotlight-map-flyover",
+          "channelProfile": "wendover-productions",
+          "category": "longform-documentary",
+          "productionProfile": "production-profile.json",
+          "titleEn": "Dark Topographic Spotlight Map · Wendover Productions · 30 min",
+          "titleZh": "暗黑地形图 · Wendover Productions · 30 分钟",
+          "taglineEn": "Investigate a system through primary evidence, original maps and licensed footage.",
+          "taglineZh": "借助原始资料、原创地图与授权影像讲述系统背后的故事。",
+          "bestForEn": [
+            "Long-form documentary",
+            "Transport and policy"
+          ],
+          "bestForZh": [
+            "长篇纪录片",
+            "运输与政策"
+          ],
+          "demoTitleEn": "The missed sailing · 24s preview",
+          "demoTitleZh": "错过的航次 · 24秒预览",
+          "tech": [
+            "Canvas",
+            "Calibrated narration",
+            "Footage library"
+          ],
+          "featured": false,
+          "darkHorses": []
         }
       ]
     },
@@ -14406,6 +14455,57 @@ window.EXPLAINER_GALLERY_DATA = {
         }
       ],
       "styleMd": "# Sports telestrator · Positional Play\n\n**24 seconds · 30 fps · 1920×1080 or 1080×1920 · minimal_pad**\n\nCan a winger create a goal without touching the ball? Follow navy seven. The winger\npulls crimson five away from the middle, giving ten a clear pass to nine. Keep the\nsame shirt numbers, attacking direction and pitch landmarks throughout the move.\n\n## Reference and artwork\n\nThe supplied cover for [What is Positional Play?](https://www.youtube.com/watch?v=dhmCwI5vAlE)\nby **@Tifo** sets the opening composition. The demo redraws its illustrated coach,\nmint sky, distant training ground and yellow sign in paths. The black bands outside\nthe thumbnail's active picture are omitted. The tactical play and camera blocking\nare original to this demo. [DK FALCON](https://www.youtube.com/watch?v=nAsLa3wWypQ)\nis the secondary reference for diagram-led storytelling. The supplied observations\nand their collection dates live in `style.json` under `benchmarkChannel` and `darkHorses`.\n\n- **Cover** — Shade the face with flat planes of rose, umber and mauve. Reserve\n  the finest ink lines for the eyes, brows and mouth. Keep the collar in deep navy.\n  Move the foreground portrait and distant skyline at different rates.\n- **Type** — Print one short instruction in black on a square-edged yellow\n  strip (`#FFDA59`). Cut the capitals tall and heavy with tight counters. Use\n  stable pitting and broken ink rings. The display alphabet in `letters` contains\n  the glyphs used by this film. Add paths for any new characters before changing copy.\n- **Pitch** — Mown emerald (`#2BCE7D`) with deep green shadow (`#128455`),\n  warm white chalk (`#FFFEF2`) and diagonal roof shade. The camera should still\n  reveal the ball and the pressure on it when the title is covered.\n- **Players** — Navy attacks, crimson (`#ED3651`) defends. Use cream rims,\n  shaded sidewalls and a short cast shadow. Keep numbers upright. Give the\n  black-and-white ball a separate shadow so its height reads during the finish.\n- **Pen** — Dashed lime (`#F5FF40`) follows the runner. Dashed crimson follows\n  the marker. Solid lime carries the pass. A translucent wedge shows the lane,\n  even while five is still blocking it. The freeze darkens the grass and lights\n  the relevant players one at a time.\n\n## Shot list\n\n| Time | Frame | Action and sound |\n| --- | --- | --- |\n| 0–3.2 s | Positional Play | Open on the complete illustrated cover. A stamp lands as the type settles. |\n| 3.2–7.2 s | Hold the width | Track the ten players towards goal. Circle seven, then draw the blocked pass from ten towards five. |\n| 7.2–11.4 s | Draw the marker | Shutter cut to a tight four-player freeze. Trace seven's run, five's response and the space behind five. |\n| 11.4–15.6 s | Open the lane | Restore the wide shot. Seven leads, five follows and ten releases the ball at 14.4 s. |\n| 15.6–20.4 s | The finish | Drop behind nine towards the stand. The keeper steps forward. Strike at 17.2 s, flex the net at 18.15 s and lift the crowd on the chime. |\n| 20.4–24 s | The decoy run | Cut overhead and replay the same move. Leave both dashed routes visible and return the light to seven. |\n\nThe stage carries the narration, phrase cues and Foley events. The visible copy\nis the cover, the shot instructions and the shirt numbers. Keep additional\nscoreboards, analytics cards and chapter rails out of the picture.\n\n## Camera and layout\n\nThe local Three.js perspective camera projects a metre-based pitch. Positive X\npoints at goal, Y is height and Z spans the width. The Canvas pass inks projected\ngeometry, including the net strands and seating. Use the same camera for the\nchalk, players, pen and ball. The focus distance follows the vertical span in\n`rig`. The shot clock drives motion, including crowd response and net recoil.\n\n- **Landscape** — Set the portrait on the left, centre the title over the right\n  two thirds and attack to the right. Anchor later signs to the left safe inset.\n- **Portrait** — Stack the two title lines above the portrait. Rotate the board\n  so play travels upfield and centre the signs across the top. Recompose the\n  finishing shot behind the striker in both formats.\n- **Readability** — Register each outlined word block using its actual print\n  rectangle in `st.frameTexts`. Use `st.drawText` for every shirt number.\n  Check the ball against nine as the pass arrives, the arrowheads near the\n  touchline and the title clearance above the coach. Inspect the final pose\n  as well as the cuts. The same seek must reproduce the same image.\n",
+      "hasCard": true
+    },
+    {
+      "station": "05-finance-maps",
+      "stationTitleEn": "Business, Money & Global Maps",
+      "stationTitleZh": "商业拆解、财富逻辑与全球地图",
+      "palette": [
+        "#061827",
+        "#137384",
+        "#55DDD3",
+        "#FFC134",
+        "#FA4939",
+        "#FFFDF6",
+        "#050506"
+      ],
+      "bgm": "docu_drone",
+      "supports": [
+        "16:9",
+        "9:16"
+      ],
+      "fps": 30,
+      "duration": 24,
+      "id": "spotlight-map-flyover-wendover-productions-30min",
+      "order": 133,
+      "version": "1.0.0",
+      "baseStyle": "spotlight-map-flyover",
+      "channelProfile": "wendover-productions",
+      "category": "longform-documentary",
+      "productionProfile": "production-profile.json",
+      "titleEn": "Dark Topographic Spotlight Map · Wendover Productions · 30 min",
+      "titleZh": "暗黑地形图 · Wendover Productions · 30 分钟",
+      "taglineEn": "Investigate a system through primary evidence, original maps and licensed footage.",
+      "taglineZh": "借助原始资料、原创地图与授权影像讲述系统背后的故事。",
+      "bestForEn": [
+        "Long-form documentary",
+        "Transport and policy"
+      ],
+      "bestForZh": [
+        "长篇纪录片",
+        "运输与政策"
+      ],
+      "demoTitleEn": "The missed sailing · 24s preview",
+      "demoTitleZh": "错过的航次 · 24秒预览",
+      "tech": [
+        "Canvas",
+        "Calibrated narration",
+        "Footage library"
+      ],
+      "featured": false,
+      "darkHorses": [],
+      "styleMd": "# Dark Topographic Spotlight Map · Wendover Productions · 30 min\n\nA 27–33 minute documentary profile with a 24-second technical preview. The preview follows a hypothetical noon freight cutoff, switching from two trucks to a clock to a stylized sea chart. The route and timing are illustrative.\n\nFor production, follow the longform guide in skills/explainer-video/references/longform-production.md and channels/wendover-productions/CHANNEL_DNA.md. Use the original spotlight-map-flyover for geographic sequences. Draw other shots from verified footage, evidence and purpose-built explanatory scenes. Use 16:9 by default. Reframe the scene natively in portrait.\n",
       "hasCard": true
     }
   ]

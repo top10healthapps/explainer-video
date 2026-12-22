@@ -45,7 +45,9 @@ function buildStyleGrid(stylesList, locale, galleryUrl, repoRel = "") {
         const title = escapeHtml(useZh ? s.titleZh : s.titleEn);
         const tagline = escapeHtml(useZh ? s.taglineZh : s.taglineEn);
         html += `    <td width="50%" valign="top">\n`;
-        if (s.hasCard) {
+        if (s.productionProfile && s.hasCard) {
+          html += `      <a href="${repoRel}styles/${s.id}/STYLE.md"><img src="${repoRel}docs/cards/${s.id}.webp" width="100%" alt="${title}" /></a><br/>\n`;
+        } else if (s.hasCard) {
           html += `      <a href="${galleryUrl}"><img src="${PAGES_ASSET_BASE}/cards/${s.id}.webp" width="100%" alt="${title}" /></a><br/>\n`;
         } else {
           const demo = escapeHtml(useZh ? s.demoTitleZh : s.demoTitleEn);

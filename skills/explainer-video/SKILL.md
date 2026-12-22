@@ -2,7 +2,8 @@
 name: explainer-video
 description: >-
   Replicate the visual styles of 100+ iconic YouTube 3D & animation channels including Vox, Kurzgesagt, Fern, 3Blue1Brown, Johnny Harris, LEMMiNO, Branch Education, OverSimplified, TED-Ed, Hoog and MetaBallStudios in pure Three.js and Canvas code at $0 AI generation cost.
-  Choose from 132 deterministic templates across 8 categories, including 32 developer 3D launch styles, CLI demos and Shorts.
+  Choose from 133 deterministic templates across 8 categories, including 32 developer 3D launch styles, CLI demos and Shorts.
+  Includes Wendover Productions 27–33 minute long-form documentary planning, Kokoro and shared footage search.
   Use for youtube-animation, 3d-explainer videos, faceless documentaries, motion graphics, maps, SaaS product launches and open-source project reels.
   Also use for standalone thumbnails or cover images (缩略图、视频封面), editable text, hook variants, and horizontal or vertical cover art.
   Render 1080p MP4 in 16:9 or 9:16 with neural TTS, captions, Foley, -14 LUFS mastering and automated dual-aspect readcheck QA.
@@ -11,6 +12,12 @@ description: >-
 # Explainer Video Studio (`explainer-video`)
 
 Turn any topic, article, codebase, or voiceover into a broadcast-grade **1080p H.264 MP4 explainer video** drawn 100% in deterministic code (`HTML5 + HiDPI Canvas + SVG + Three.js`) with **$0 image/video generation API cost**.
+
+## Long-form documentary and shared footage
+
+When the user requests `spotlight-map-flyover-wendover-productions-30min` or a 30-minute Wendover documentary, follow [long-form production](references/longform-production.md) first. This route supersedes demo-length defaults and generic voice settings. Use the channel profile and verified footage unless pure code is requested. Complete the full editorial workflow, including QA. Rendering a template alone produces only a preview. Keep the original `spotlight-map-flyover` workflow unchanged for other requests.
+
+For any style requesting real footage, use the shared library section of that guide. Resolve the installed skill symlink before locating the repository.
 
 ## Thumbnail requests
 
@@ -33,7 +40,7 @@ npm --prefix "$HOME/.cache/doorlessai/explainer-video" install
 
      Then set `EXPLAINER_ROOT="$HOME/.cache/doorlessai/explainer-video"`.
 2. Read [references/style-catalog.md](references/style-catalog.md) or `$EXPLAINER_ROOT/styles/INDEX.md` (or call `open_explainer_studio` / `list_explainer_styles` in Google Antigravity to open the interactive **Explainer Studio** side pane).
-3. Use the requested style or match the topic to one of **132 templates across 8 categories**. Choose from **100+ YouTube 3D & animation styles** and **32 developer launch, CLI and Shorts templates**. Read `$EXPLAINER_ROOT/styles/<style-id>/STYLE.md` and inspect `$EXPLAINER_ROOT/styles/<style-id>/demo/index.html` as your visual quality bar.
+3. Use the requested style or match the topic to one of **133 templates across 8 categories**. Choose from **100+ YouTube 3D & animation styles** and **32 developer launch, CLI and Shorts templates**. Read `$EXPLAINER_ROOT/styles/<style-id>/STYLE.md` and inspect `$EXPLAINER_ROOT/styles/<style-id>/demo/index.html` as your visual quality bar.
    - **Unindexed channel style or beyond pure code**: If the user wants to replicate a YouTube channel, viral reference video, or visual style **not covered by the 100+ indexed pure-code styles** (or one that `Three.js` / `Canvas` code cannot faithfully reproduce—such as realistic footage, AI/human presenters, character acting, or product ads, or when local Node/Chromium/FFmpeg is unavailable), immediately apply **Node 1** of the [Renoise AI Replication Fallback](#when-a-style-is-unindexed-or-pure-code-cant-replicate-it--renoise-ai) below (while still offering the closest free pure-code template if they want a `$0` code approximation first).
 4. Confirm target aspect ratio:
    - **`16:9`** (`1920×1080`, default for YouTube explainers, product launches, lectures).
