@@ -4,6 +4,8 @@ For spotlight-map-flyover-wendover-productions-30min read this guide before writ
 
 ## Visual delivery
 
+Read [Visual Engine v4.0](visual-engine-v4.md). Review related 3D models from installed styles before creating new geometry. Populate the visual inputs before collect. The engine runs automatically on collect, qa and assemble. Use longform visuals to regenerate separately.
+
 Apply channels/wendover-productions/visual/VISUAL_DNA.md and its scene guides before designing the shot list. Populate native motion, staging and projected course metadata in storyboard.json. Review the actual master for timing and legibility. A gallery readcheck alone cannot certify a film.
 
 ## Mandatory first step for every new story, including previews
@@ -43,7 +45,7 @@ node core/cli.mjs longform plan "$P"
 node core/cli.mjs longform collect "$P" --limit 5
 ```
 
-4. In hybrid mode collect in targeted batches. Inspect candidates and replace low-quality or ambiguous results. Resolve needs-search with alternative terms and a rights-reviewed web search. Never substitute missing stock automatically. Author missing graphics and maps with the base skill workflow. Use deterministic motion, native aspect layouts and registered labels. Run readcheck on each HTML scene in both aspects, then render each shot as a video clip. For each board row provide either a project-relative file and offset in seconds or a library asset hash and offset. Inspect selected intervals and verify rights, context, credits, resolution and watermarks. Set approved only after review. Record reuseReason for any repeated file. Do not repurpose source channel footage.
+4. In hybrid mode collect in targeted batches. Inspect candidates and replace low-quality or ambiguous results. Resolve needs-search with alternative terms and a rights-reviewed web search. Never substitute missing stock automatically. Review Visual Engine v4 outputs. Author unsupported graphics and custom maps with the base skill workflow. Use deterministic motion, native aspect layouts and registered labels. Run readcheck on each HTML scene in both aspects, then render each shot as a video clip. For each board row provide either a project-relative file and offset in seconds or a library asset hash and offset. Inspect selected intervals and verify rights, context, credits, resolution and watermarks. Set approved only after review. Record reuseReason for any repeated file. Do not repurpose source channel footage.
 5. Follow the scorecard. Complete review.json based on actual inspection. Add optional project-length underscore.wav including licensed music and Foley. Check captions.srt against narration. Export and review the encoded file, chapter boundaries and credits. A failed QA result triggers revision.
 
 ```sh
@@ -55,7 +57,7 @@ The equivalent assembler command is node core/cli.mjs longform assemble "$P". Ad
 
 ## Shared footage for any style
 
-Read channels/wendover-productions/FOOTAGE_DNA.md, FOOTAGE_SOURCES.md and LICENSE_POLICY.md. Default mount is /Volumes/Extreme SSD/YOUTUBE/HP CHANNELS/FOOTAGE-LIBRARY. Set FOOTAGE_ROOT to change it. Initialization refuses to simulate an absent volume. Repository and local workspaces never store a copy of the library. Check item rights and source policies before use. Keys are optional environment variables PEXELS_API_KEY, PIXABAY_API_KEY and DVIDS_API_KEY. Use only for specific editorial needs.
+Read channels/wendover-productions/FOOTAGE_DNA.md, FOOTAGE_SOURCES.md and LICENSE_POLICY.md. Default mount is /Volumes/Extreme SSD/YOUTUBE/HP CHANNELS/video-js/explainer-video/FOOTAGE-LIBRARY. Set FOOTAGE_ROOT to change it. Initialization refuses to simulate an absent volume. Repository and local workspaces never store a copy of the library. Check item rights and source policies before use. Keys are optional environment variables PEXELS_API_KEY, PIXABAY_API_KEY and DVIDS_API_KEY. Use only for specific editorial needs.
 
 ```sh
 node core/cli.mjs footage init

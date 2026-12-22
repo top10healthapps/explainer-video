@@ -61,6 +61,7 @@ function printHelp() {
     node core/cli.mjs longform selected dir          Read approved brief
     node core/cli.mjs longform voice script.txt dir  Calibrate Kokoro and time narration
     node core/cli.mjs longform plan dir              Draft a shot list from measured narration
+    node core/cli.mjs longform visuals dir           Generate and QA Visual Engine v4 clips
     node core/cli.mjs longform collect dir           Collect candidate footage for review
     node core/cli.mjs longform qa dir                Validate the approved edit
     node core/cli.mjs longform assemble dir          Export the reviewed film

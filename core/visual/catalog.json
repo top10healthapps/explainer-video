@@ -1,0 +1,12 @@
+{
+  "Maritime":["spotlight-map-flyover","ship|cargo vessel|container vessel|freighter|ocean liner|tàu biển|tàu hàng","ocean"],
+  "Aviation":["crash-physics-3d","aircraft|airplane|airport|airliner|runway|máy bay|sân bay","concrete"],
+  "Railway":["industrial-flow-cutaway","railcar|railroad|railway|locomotive|freight train|đường sắt|tàu hỏa","steel"],
+  "Urban":["github-3d-skyline","city block|skyline|skyscraper|downtown|đô thị|thành phố","concrete"],
+  "Warehouse":["industrial-flow-cutaway","warehouse|pallet|distribution centre|distribution center|nhà kho|kho hàng","wood"],
+  "Industrial":["machine-cutaway-3d","factory|assembly line|conveyor|manufacturing|nhà máy|dây chuyền","steel"],
+  "Energy":["lesics-engineering-3d","wind farm|wind turbine|wind power|điện gió|tua bin gió","steel"],
+  "Vehicles":["crash-physics-3d","truck|semi-trailer|lorry|xe tải","asphalt"],
+  "Infrastructure":["engineering-force-diagram","bridge|viaduct|cầu vượt|cầu đường","river"],
+  "Natural-Terrain":["spotlight-map-flyover","island|lake|mountain|coastline|đảo|núi|bờ biển","lake"]
+}
