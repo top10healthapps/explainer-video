@@ -15,7 +15,7 @@ Turn any topic, article, codebase, or voiceover into a broadcast-grade **1080p H
 
 ## Long-form documentary and shared footage
 
-When the user requests `spotlight-map-flyover-wendover-productions-30min` or a 30-minute Wendover documentary, follow [long-form production](references/longform-production.md) first. This route supersedes demo-length defaults and generic voice settings. Use the channel profile and verified footage unless pure code is requested. Complete the full editorial workflow, including QA. Rendering a template alone produces only a preview. Keep the original `spotlight-map-flyover` workflow unchanged for other requests.
+When the user requests `spotlight-map-flyover-wendover-productions-30min` or a 30-minute Wendover documentary, follow [long-form production](references/longform-production.md) first. This route supersedes demo-length defaults and generic voice settings. Apply Channel DNA v2.0 and verified footage. Use the separate base style for pure code. Complete the full editorial workflow, including QA. Rendering a template alone produces only a preview. Keep the original `spotlight-map-flyover` workflow unchanged for other requests.
 
 For any style requesting real footage, use the shared library section of that guide. Resolve the installed skill symlink before locating the repository.
 

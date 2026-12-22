@@ -354,10 +354,14 @@ class Library:
             return []
         return candidates
 
-    def extract(self, key, start, end, out, project):
+    def interval(self, key, start, end):
         x = next(a for a in self.assets() if a["id"] == key)
         if not rights(x) or not 0 <= start < end <= x["duration"]:
             raise ValueError("Invalid rights or clip interval")
+        return self.root / x["path"]
+
+    def extract(self, key, start, end, out, project):
+        path = self.interval(key, start, end)
         subprocess.run(
             [
                 "ffmpeg",
@@ -367,7 +371,7 @@ class Library:
                 "-ss",
                 str(start),
                 "-i",
-                str(self.root / x["path"]),
+                str(path),
                 "-t",
                 str(end - start),
                 "-an",
@@ -379,6 +383,9 @@ class Library:
             ],
             check=True,
         )
+        self.record_usage(key, start, end, project)
+
+    def record_usage(self, key, start, end, project):
         with self.db:
             self.db.execute(
                 "INSERT INTO usage VALUES(?,?,?,?,?)", (key, project, start, end, now())

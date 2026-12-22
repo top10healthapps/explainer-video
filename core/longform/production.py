@@ -13,7 +13,8 @@ import wave
 from settings import ROOT, production, voice, pacing, footage, routes, read
 
 sys.path.insert(0, str(ROOT / "core/footage"))
-from library import Library, write, probe, DEFAULT
+import evidence
+from library import Library, rights, write, probe, DEFAULT
 
 
 def route(text):
@@ -37,6 +38,8 @@ def plan(timeline):
     shots = []
     for seg in timeline:
         kind, sec = route(seg["text"])
+        kind = evidence.choose(seg, kind)
+        sec = next((r[2] for r in routes if r[0] == kind), sec)
         duration = seg["end"] - seg["start"]
         if duration <= 0:
             raise ValueError("Invalid timeline")
@@ -51,9 +54,16 @@ def plan(timeline):
                     end=b,
                     text=seg["text"],
                     kind=kind,
-                    query=" ".join(query(seg["text"])),
+                    **{
+                        k: seg.get(k, "")
+                        for k in evidence.FIELDS
+                        if k != "preferred_media"
+                    },
+                    preferred_media=kind,
+                    map_required=kind in evidence.MAP,
+                    query=seg.get("query") or " ".join(query(seg["text"])),
                     category="Historical" if kind == "archive" else "Others",
-                    claims=[],
+                    claims=list(seg.get("claims", [])),
                     file="",
                     approved=False,
                 )
@@ -74,39 +84,47 @@ def collect(path, limit):
             row["kind"] not in ("footage", "archive")
             or row.get("file")
             or row.get("asset")
-            or row.get("status") == "illustrate"
-            or not row["query"]
+            or (
+                row.get("status") == "needs-search"
+                and row.get("attempts") == evidence.searches(row)
+            )
+            or not evidence.searches(row)
         ):
             continue
         limit -= 1
-        result = lib.pick(
-            row["query"],
-            row["category"],
-            footage["providers"],
-            5,
-            True,
-            0 if row["kind"] == "archive" else footage["minimumHeight"],
-            seen,
-            row["end"] - row["start"],
-        )
-        for x in result:
-            if (
-                x["id"] in seen
-                or x["duration"] < row["end"] - row["start"]
-                or x["similar"]
-            ):
-                continue
-            if x["height"] < footage["minimumHeight"] and row["kind"] != "archive":
-                continue
-            row.update(
-                asset=x["id"],
-                preview=str(lib.root / x["preview"]),
-                source=x["source"],
-                offset=0,
+        row["attempts"] = []
+        for term in evidence.searches(row):
+            row["attempts"].append(term)
+            result = lib.pick(
+                term,
+                row["category"],
+                footage["providers"],
+                5,
+                True,
+                0 if row["kind"] == "archive" else footage["minimumHeight"],
+                seen,
+                row["end"] - row["start"],
             )
-            seen.add(x["id"])
-            break
-        row["status"] = "review" if row.get("asset") else "illustrate"
+            for x in result:
+                if (
+                    x["id"] in seen
+                    or x["duration"] < row["end"] - row["start"]
+                    or x["similar"]
+                ):
+                    continue
+                if x["height"] < footage["minimumHeight"] and row["kind"] != "archive":
+                    continue
+                row.update(
+                    asset=x["id"],
+                    preview=str(lib.root / x["preview"]),
+                    source=x["source"],
+                    offset=0,
+                )
+                seen.add(x["id"])
+                break
+            if row.get("asset"):
+                break
+        row["status"] = "review" if row.get("asset") else "needs-search"
         write(path, items)
 
 
@@ -184,9 +202,19 @@ def check(project, preview=False):
         errors.append("Incomplete timeline")
     if not (project / "captions.srt").is_file():
         errors.append("Missing subtitles")
+    assets = {}
+    root = Path(os.getenv("FOOTAGE_ROOT", footage["root"]))
+    if any(r.get("asset") for r in rows):
+        lib = Library(root)
+        try:
+            assets = {a["id"]: dict(a, rightsOK=rights(a)) for a in lib.assets()}
+        finally:
+            lib.db.close()
+    report = evidence.audit(rows, claims, assets, root, preview)
+    errors.extend(report.pop("errors"))
     write(
         project / "quality-report.json",
-        dict(preview=preview, errors=errors, shots=len(rows)),
+        dict(preview=preview, errors=errors, shots=len(rows), **report),
     )
     return errors
 
@@ -214,6 +242,11 @@ def assemble(project, preview=False, portrait=False):
             ["ffmpeg", "-v", "error", "-nostdin", "-n", *map(str, args)], check=True
         )
 
+    encoder = (
+        ["h264_videotoolbox", "-b:v", "9M"]
+        if os.getenv("EXPLAINER_VIDEOTOOLBOX") == "1"
+        else ["libx264", "-preset", "veryfast", "-crf", 18]
+    )
     with tempfile.TemporaryDirectory(dir=project) as td:
         td = Path(td)
         playlist = []
@@ -223,9 +256,7 @@ def assemble(project, preview=False, portrait=False):
             offset = float(r.get("offset", 0))
             dur = r["end"] - r["start"]
             if r.get("asset"):
-                src = td / f"trim{i}.mp4"
-                lib.extract(r["asset"], offset, offset + dur, str(src), project_id)
-                offset = 0
+                src = lib.interval(r["asset"], offset, offset + dur)
             if offset < 0 or probe(src)["duration"] + 0.05 < offset + dur:
                 raise ValueError("Short clip " + str(src))
             frames = round(r["end"] * fps) - round(r["start"] * fps)
@@ -242,11 +273,7 @@ def assemble(project, preview=False, portrait=False):
                 frames,
                 "-an",
                 "-c:v",
-                "libx264",
-                "-preset",
-                "veryfast",
-                "-crf",
-                18,
+                *encoder,
                 "-pix_fmt",
                 "yuv420p",
                 clip,
@@ -300,7 +327,17 @@ def assemble(project, preview=False, portrait=False):
             info["height"],
         ) != (width, height):
             raise ValueError("Output duration or frame size failed")
+        audit = evidence.decoded(tmp, rows)
+        write(project / "frame-audit.json", audit)
+        if audit["duplicatePairs"] or audit["blackShots"]:
+            raise ValueError(audit)
         if lib:
+            for r in rows:
+                if r.get("asset"):
+                    offset = float(r.get("offset", 0))
+                    lib.record_usage(
+                        r["asset"], offset, offset + (r["end"] - r["start"]), project_id
+                    )
             lib.credits(project_id, dest)
         import shutil
 
@@ -317,7 +354,7 @@ def assemble(project, preview=False, portrait=False):
         )
         write(
             dest / "quality-report.json",
-            dict(**read(project / "quality-report.json"), media=info),
+            dict(**read(project / "quality-report.json"), media=info, frames=audit),
         )
         tmp.rename(final)
     print(final)

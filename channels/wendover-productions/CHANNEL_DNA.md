@@ -1,4 +1,6 @@
-# Wendover Productions · long-form editorial profile v1.0
+# Wendover Productions · long-form editorial profile v2.0
+
+Follow [the v2 evidence and edit contract](V2.md) for every export, including previews.
 
 Use the observed narrative techniques to produce an original English documentary. The nine references describe patterns in published scripts. They provide neither a reusable voice nor an asset library. Write original narration and research new evidence.
 
