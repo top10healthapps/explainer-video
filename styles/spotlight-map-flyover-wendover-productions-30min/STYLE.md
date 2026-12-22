@@ -4,6 +4,10 @@ A 27–33 minute documentary profile with a 24-second technical preview. The pre
 
 For production, follow the longform guide in skills/explainer-video/references/longform-production.md and channels/wendover-productions/CHANNEL_DNA.md. Use the original spotlight-map-flyover for geographic sequences. Draw other shots from verified footage, evidence and purpose-built explanatory scenes. Use 16:9 by default. Reframe the scene natively in portrait.
 
+## Visual Engine v4.0
+
+Read skills/explainer-video/references/visual-engine-v4.md. Inspect related styles and document geometry and lighting references before making a new scene. The long-form pipeline generates missing simulation and course clips automatically from the reviewed shot data.
+
 ## Native rendering
 
 Use the physical and map checks in channels/wendover-productions/visual/VISUAL_DNA.md and the duration bands in production-profile.json. Export nativeFps for every generated visual. Simulations also record setting, action, camera and supersample. Map shots distinguish a single location from a moving course. For a journey supply the projected course described in SPOTLIGHT_MAP.md.

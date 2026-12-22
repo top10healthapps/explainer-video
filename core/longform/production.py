@@ -15,6 +15,7 @@ from settings import ROOT, production, voice, pacing, footage, routes, read
 sys.path.insert(0, str(ROOT / "core/footage"))
 import evidence
 import native
+import visual
 import dna
 from library import Library, rights, write, probe, DEFAULT
 
@@ -41,11 +42,16 @@ def plan(timeline):
     for seg in timeline:
         kind, sec = route(seg["text"])
         kind = evidence.choose(seg, kind)
+        if seg.get("geoPoints") and not seg.get("preferred_media"):
+            kind = "map" if len(seg["geoPoints"]) == 1 else "route"
+        if not seg.get("preferred_media") and not seg.get("map_required") and kind in ("footage","satellite","diagram"):
+            if visual.model(seg["text"]) and not re.search(r"\b(worker|driver|passenger|customer|resident)s?\b",seg["text"],re.I):
+                kind="simulation"
         sec = next((r[2] for r in routes if r[0] == kind), sec)
         duration = seg["end"] - seg["start"]
         if duration <= 0:
             raise ValueError("Invalid timeline")
-        count = max(1, round(duration / sec))
+        count = 1 if seg.get("geoPoints") or seg.get("routePoints") else max(1, round(duration / sec))
         for i in range(count):
             a = seg["start"] + duration * i / count
             b = seg["start"] + duration * (i + 1) / count
@@ -70,6 +76,7 @@ def plan(timeline):
                     approved=False,
                 )
             )
+            visual.design(shots[-1], seg, len(shots)-1)
     return shots
 
 
@@ -377,23 +384,27 @@ def assemble(project, preview=False, portrait=False):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("action", choices=["plan", "collect", "qa", "assemble"])
+    p.add_argument("action", choices=["plan", "collect", "visuals", "qa", "assemble"])
     p.add_argument("project", type=Path)
     p.add_argument("--limit", type=int, default=5)
     p.add_argument("--preview", action="store_true")
     p.add_argument("--portrait", action="store_true")
     a = p.parse_args()
     folder = a.project
-    if a.action in ("plan", "collect"):
+    if a.action in ("plan", "collect", "visuals", "qa", "assemble"):
         dna.require(folder)
     board = folder / "storyboard.json"
+    if a.action != "plan":
+        visual.render(folder, a.portrait)
+    if a.action == "visuals":
+        sys.exit(0)
     if a.action == "plan":
         if board.exists():
             raise FileExistsError("Preserve reviewed storyboard. Use a new project.")
         shots = plan(read(folder / "timeline.json"))
         write(board, shots)
         with (folder / "shot-list.csv").open("w", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=list(shots[0]))
+            writer = csv.DictWriter(f, fieldnames=list(dict.fromkeys(k for shot in shots for k in shot)))
             writer.writeheader()
             writer.writerows(shots)
     elif a.action == "collect":

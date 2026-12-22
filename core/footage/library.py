@@ -17,7 +17,7 @@ from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from providers import providers, request, resolve
 
-DEFAULT = "/Volumes/Extreme SSD/YOUTUBE/HP CHANNELS/FOOTAGE-LIBRARY"
+DEFAULT = "/Volumes/Extreme SSD/YOUTUBE/HP CHANNELS/video-js/explainer-video/FOOTAGE-LIBRARY"
 CATEGORIES = "Aviation Maritime Railway Infrastructure Military Geography Cities Economy Industry Agriculture Nature Historical People Satellite Energy Disasters Science Technology Government Others".split()
 FOLDERS = {c: f"{i:02d}-{c}" for i, c in enumerate(CATEGORIES, 1)}
 

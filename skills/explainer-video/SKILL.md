@@ -17,6 +17,8 @@ Turn any topic, article, codebase, or voiceover into a broadcast-grade **1080p H
 
 When the user requests `spotlight-map-flyover-wendover-productions-30min` or a 30-minute Wendover documentary, follow [long-form production](references/longform-production.md) first. This route supersedes demo-length defaults and generic voice settings. Apply Channel DNA v3.0. Research and present three distinct Video DNA options, then stop for a choice before writing the script or producing media. Honor an explicit existing choice. Use verified footage, Three.js and disclosed ImageGen illustrations. Use the separate base style for pure code. Complete the full editorial workflow, including QA. Rendering a template alone produces only a preview. Keep the original `spotlight-map-flyover` workflow unchanged for other requests.
 
+For the Wendover profile always apply [Visual Engine v4.0](references/visual-engine-v4.md) before planning or rendering. For each 3D shot inspect the relevant installed explainer-video style models and record what was reused. Apply automated rendering and review the results.
+
 For any style requesting real footage, use the shared library section of that guide. Resolve the installed skill symlink before locating the repository.
 
 ## Thumbnail requests

@@ -37,15 +37,7 @@ def options(folder):
 
 
 def history():
-    return Path(
-        os.getenv(
-            "VIDEO_DNA_HISTORY",
-            str(
-                Path(os.getenv("FOOTAGE_ROOT", footage["root"])).parent
-                / "DOC"
-            ),
-        )
-    )
+    return Path(os.getenv("VIDEO_DNA_HISTORY", "/Volumes/Extreme SSD/YOUTUBE/HP CHANNELS/DOC"))
 
 
 def require(folder):

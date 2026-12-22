@@ -1,12 +1,12 @@
 // Final-raster overlay. Project geographic waypoints before calling.
-export function drawCourse(ctx, row, width, height, progress) {
+export function drawCourse(ctx, row, width, height, progress, linear = false) {
   const points = row.routePoints.map(([x, y]) => [x * width, y * height]);
   const lengths = points.slice(1).map(([x, y], i) =>
     Math.hypot(x - points[i][0], y - points[i][1]));
   const total = lengths.reduce((a, b) => a + b, 0);
   if (!(total > 0) || !Number.isFinite(progress)) throw Error('Invalid course');
   const t = Math.min(1, Math.max(0, progress));
-  let remaining = total * t * t * (3 - 2 * t);
+  let remaining = total * (linear ? t : t * t * (3 - 2 * t));
   const active = [points[0]];
   for (const [i, length] of lengths.entries()) {
     if (!length) continue;

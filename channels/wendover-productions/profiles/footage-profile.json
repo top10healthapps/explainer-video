@@ -1,5 +1,5 @@
 {
- "root":"/Volumes/Extreme SSD/YOUTUBE/HP CHANNELS/FOOTAGE-LIBRARY",
+ "root":"/Volumes/Extreme SSD/YOUTUBE/HP CHANNELS/video-js/explainer-video/FOOTAGE-LIBRARY",
  "providers":["wikimedia","archive","nasa","loc","pexels","pixabay","dvids"],
  "localFirst":true,"autoFetch":true,"paidBudget":0,"shots":[3,8],
  "preferredHeight":2160,"minimumHeight":1080,"archiveException":true,
