@@ -18,6 +18,17 @@ from settings import STYLE, production
 
 
 class TestDocumentary(unittest.TestCase):
+    def test_native_motion(self):
+        for width, rate in [(1280, "30/1"), (1920, "15/1")]:
+            with self.assertRaises(ValueError):
+                prod.native.raster(dict(width=width, height=1080, avg_frame_rate=rate), 1920, 1080, 30)
+        route = dict(id=1, kind="route", nativeFps=30)
+        self.assertTrue(prod.native.direction([route], production))
+        route.update(routePoints=[[.1,.2],[.8,.6]], origin="A", destination="B", routeVisible=True)
+        self.assertFalse(prod.native.direction([route], production))
+        shot = dict(id=2, kind="simulation", action="lift", camera="wide", setting="dock", nativeFps=30, supersample=1.5)
+        self.assertTrue(prod.native.direction([shot, dict(shot, id=3)], production))
+
     def test_catalog(self):
         style = json.loads((ROOT / "styles" / STYLE / "style.json").read_text())
         self.assertEqual(style["baseStyle"], "spotlight-map-flyover")
@@ -299,7 +310,7 @@ class TestDocumentary(unittest.TestCase):
             }
             rows = []
             for i, (start, end, kind) in enumerate(
-                [(0, 30, "footage"), (30, 45, "route"), (45, 100, "chart")]
+                [(0, 40, "footage"), (40, 60, "route"), (60, 80, "simulation"), (80, 100, "illustration")]
             ):
                 r = dict.fromkeys(prod.evidence.FIELDS, "example")
                 r.update(
@@ -315,6 +326,8 @@ class TestDocumentary(unittest.TestCase):
                 )
                 rows.append(r)
             rows[1].update(terrainSource="DEM", spotlightTarget="terminal")
+            rows[2]["sceneSource"] = "scene.js"
+            rows[3].update(generatedBy="ImageGen", prompt="yard")
             rows[0]["asset"] = key
 
             def check():
@@ -323,7 +336,7 @@ class TestDocumentary(unittest.TestCase):
                 )["errors"]
 
             self.assertEqual(check(), [])
-            rows[0]["end"] = rows[1]["start"] = 29
+            rows[0]["end"] = rows[1]["start"] = 39
             self.assertIn("Map overuse", check())
             self.assertIn("Insufficient live footage", check())
             (root / "asset").write_bytes(b"changed")

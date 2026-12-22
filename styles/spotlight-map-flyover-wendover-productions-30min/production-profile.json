@@ -1,11 +1,67 @@
 {
   "channel": "wendover-productions",
   "version": "3.0.0",
-  "defaultAspect":"16:9", "resolution":"1920x1080", "fps":30,
-  "language":"en-US",
-  "duration":{"minimumSeconds":1620,"targetSeconds":1800,"maximumSeconds":1980},
-  "script":{"targetWords":5310,"researchFirst":true,"secondaryHook":true,"callback":true,"sponsor":false},
-  "visual":{"mode":"hybrid-documentary","fallback":"block","minFootage":0.30,"maxMap":0.15,"semanticVisualRouting":true,"maxType":0.01,"targetMix":{"footage":35,"three":25,"illustration":15,"map":15,"data":5,"archive":4,"type":1}},
-  "audio":{"lufs":-14,"peak":-1.5,"captions":"selectable"},
-  "quality":{"minimumScore":90,"minimumSources":10,"freshMonths":24,"maxCheckAgeDays":30,"readcheck":"both","factCheck":true,"sourceLedger":true}
+  "defaultAspect": "16:9",
+  "resolution": "1920x1080",
+  "fps": 30,
+  "language": "en-US",
+  "duration": {
+    "minimumSeconds": 1620,
+    "targetSeconds": 1800,
+    "maximumSeconds": 1980
+  },
+  "script": {
+    "targetWords": 5310,
+    "researchFirst": true,
+    "secondaryHook": true,
+    "callback": true,
+    "sponsor": false
+  },
+  "visual": {
+    "mode": "hybrid-documentary",
+    "fallback": "block",
+    "minFootage": 0.4,
+    "maxMap": 0.2,
+    "semanticVisualRouting": true,
+    "maxType": 0.01,
+    "targetMix": {
+      "footage": 45,
+      "three": 17,
+      "illustration": 21,
+      "map": 17
+    },
+    "supersample": 1.5,
+    "ranges": {
+      "footage": [
+        0.4,
+        0.5
+      ],
+      "simulation": [
+        0.15,
+        0.2
+      ],
+      "illustration": [
+        0.2,
+        0.25
+      ],
+      "map": [
+        0.15,
+        0.2
+      ]
+    }
+  },
+  "audio": {
+    "lufs": -14,
+    "peak": -1.5,
+    "captions": "selectable"
+  },
+  "quality": {
+    "minimumScore": 90,
+    "minimumSources": 10,
+    "freshMonths": 24,
+    "maxCheckAgeDays": 30,
+    "readcheck": "both",
+    "factCheck": true,
+    "sourceLedger": true
+  }
 }

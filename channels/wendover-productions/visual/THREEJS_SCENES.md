@@ -1,2 +1,4 @@
 # Physical scenes
 Use styles/spotlight-map-flyover/demo/index.html as the starting reference. Reuse the camera, light, geometry and stage helpers when applicable. Replace place-specific geometry. Block foreground, middle distance and skyline. Maintain scale and mechanical contact during transfer. Match on the object between shots. Keep sceneSource pointing to the deterministic scene for every simulation. Inspect both camera endpoints and midpoint. Do not replace these shots with flat icons.
+
+Record setting, action, camera, nativeFps and supersample per simulation. Use at least 1.5× linear supersampling (2880×1620 landscape or 1620×2880 portrait) with antialiasing, lit surfaces and contact shadows. Downsample once using Lanczos. Compare against the original vessel and hoist geometry, silhouettes, water detail, lighting and camera speed. Check wheel contact, bridge clearance and edge crawl at playback speed. Hold text on the final output grid.

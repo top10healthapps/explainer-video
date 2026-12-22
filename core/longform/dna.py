@@ -42,7 +42,7 @@ def history():
             "VIDEO_DNA_HISTORY",
             str(
                 Path(os.getenv("FOOTAGE_ROOT", footage["root"])).parent
-                / "VIDEO-DNA-HISTORY"
+                / "DOC"
             ),
         )
     )
@@ -73,7 +73,7 @@ def record(folder, preview):
     if str(root).startswith("/Volumes/") and not Path(*root.parts[:3]).is_mount():
         raise ValueError("History volume unavailable")
     root.mkdir(parents=True, exist_ok=True)
-    target = root / (digest(c) + ".json")
+    target = root / ("video-dna-" + digest(c) + ".json")
     temp = target.with_suffix(f".{os.getpid()}.tmp")
     temp.write_text(json.dumps(c, indent=2, ensure_ascii=False))
     temp.replace(target)
@@ -82,7 +82,7 @@ def record(folder, preview):
 def main(action, folder, *args):
     if action == "propose":
         data = options(folder)
-        past = [read(p) for p in history().glob("*.json")]
+        past = [read(p) for p in history().glob("video-dna-*.json")]
         print(
             json.dumps(
                 {

@@ -14,6 +14,7 @@ from settings import ROOT, production, voice, pacing, footage, routes, read
 
 sys.path.insert(0, str(ROOT / "core/footage"))
 import evidence
+import native
 import dna
 from library import Library, rights, write, probe, DEFAULT
 
@@ -218,6 +219,8 @@ def check(project, preview=False):
             assets = {a["id"]: dict(a, rightsOK=rights(a)) for a in lib.assets()}
         finally:
             lib.db.close()
+    if not preview:
+        errors.extend(native.direction(rows, production))
     report = evidence.audit(rows, claims, assets, root, preview)
     errors.extend(report.pop("errors"))
     write(
@@ -251,7 +254,7 @@ def assemble(project, preview=False, portrait=False):
         )
 
     encoder = (
-        ["h264_videotoolbox", "-b:v", "9M"]
+        ["h264_videotoolbox", "-b:v", "16M"]
         if os.getenv("EXPLAINER_VIDEOTOOLBOX") == "1"
         else ["libx264", "-preset", "veryfast", "-crf", 18]
     )
@@ -267,9 +270,12 @@ def assemble(project, preview=False, portrait=False):
                 src = lib.interval(r["asset"], offset, offset + dur)
             if offset < 0 or probe(src)["duration"] + 0.05 < offset + dur:
                 raise ValueError("Short clip " + str(src))
+            if r["kind"] in {"simulation", "illustration", "map", "route", "globe"}:
+                native.raster(probe(src), width, height, fps)
+                if r["kind"] == "simulation": native.cadence(src, offset + max(0, dur / 2 - 1))
             frames = round(r["end"] * fps) - round(r["start"] * fps)
             clip = td / f"s{i}.mp4"
-            vf = f"fps={fps},scale={width}:{height}:force_original_aspect_ratio=increase,crop={width}:{height},setsar=1,tpad=stop_mode=clone:stop_duration=0.1"
+            vf = f"fps={fps},scale={width}:{height}:force_original_aspect_ratio=increase:flags=lanczos,crop={width}:{height},setsar=1,tpad=stop_mode=clone:stop_duration=0.1"
             ff(
                 "-ss",
                 offset,
