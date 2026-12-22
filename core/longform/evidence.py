@@ -175,6 +175,11 @@ def audit(rows, claims, assets, root, preview, today=None):
         errors.append("Insufficient live footage")
     if maps > production["visual"]["maxMap"] + 1e-8:
         errors.append("Map overuse")
+    if not preview:
+        for group, (low, high) in production["visual"]["ranges"].items():
+            share = maps if group == "map" else mix[group] / total
+            if not low - 1e-8 <= share <= high + 1e-8:
+                errors.append(f"{group} outside duration range")
     return dict(
         errors=errors,
         warnings=warnings,

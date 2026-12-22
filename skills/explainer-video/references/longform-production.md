@@ -2,6 +2,10 @@
 
 For spotlight-map-flyover-wendover-productions-30min read this guide before writing. Resolve symlinks on SKILL.md and go up two directories from the skill folder to the complete engine checkout. Use that copy for CLI, MCP, media and render work. The 24-second gallery preview is a framing test. It is never the documentary deliverable.
 
+## Visual delivery
+
+Apply channels/wendover-productions/visual/VISUAL_DNA.md and its scene guides before designing the shot list. Populate native motion, staging and projected course metadata in storyboard.json. Review the actual master for timing and legibility. A gallery readcheck alone cannot certify a film.
+
 ## Mandatory first step for every new story, including previews
 
 Read channels/wendover-productions/CHANNEL_DNA.md and video-dna/VIDEO_DNA_GENERATOR.md. The agent develops three researched proposals before scripting. Write concepts.json outside the repository. Run the following commands from the engine checkout, pausing after propose. Show the comparison in the user's language. Only record a choice the user explicitly made. Preserve the choice and the exact brief throughout production.

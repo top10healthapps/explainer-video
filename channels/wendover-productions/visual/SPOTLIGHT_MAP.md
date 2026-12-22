@@ -1,2 +1,6 @@
 # Map
 Use verified elevation and coastline data. Record terrainSource and spotlightTarget. Illuminate the relevant point on dark relief, animate one course at a time and attach names to projected locations. Label schematic paths. Check projection, shoreline, occlusion and safe margins. Reserve maps for genuine geographic questions. Count a satellite image used as a route map in the map budget.
+
+Distinguish mapPurpose location (kind map) from a journey (kind route). Do not invent travel between unrelated places. For a journey record origin, destination, routePoints as ordered normalized output [x,y] pairs within 4–96%, and routeVisible only after checking the export. Keep both endpoints in frame. Show the entire corridor first with a high contrast casing. Draw progress by distance with an illuminated moving marker, then hold the completed path. Cue landmarks to the spoken line. Mark schematic routes explicitly. Check shore crossings, direction, transport mode and real interchange points.
+
+Fetch elevation tiles at a level matching the closest view, and a wider dataset for regional shots. Never stretch borders. Light relief with slope and coastline contrast. Draw the course, locator rings and names using output-resolution vectors. Avoid overlap with earlier labels, the path and the spotlight. Check overview, midpoint and arrival against the original demo.
