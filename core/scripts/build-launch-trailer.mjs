@@ -5,7 +5,7 @@
  * - 0.00s–2.81s: Fourth-Wall Meta Hook! Dull white Arial corporate PPT -> red curve pierces ceiling ->
  *   fibrous 3D paper tear reveals sunlit $1B Skyscraper world!
  * - 2.81s–11.25s: 9-World Day-and-Night 3D Physical-World Montage.
- * - 11.25s–15.00s: Instant Repo-to-3D-Film (`$ npx explainer-video shadcn-ui/ui` -> Studio 3D MacBook & Skyline).
+ * - 11.25s–15.00s: Instant Repo-to-3D-Film (`$ node core/cli.mjs shadcn-ui/ui` -> Studio 3D MacBook & Skyline).
  * - 15.00s–17.81s: Clean 4×3 Gallery Living 12-World Pull-Back -> Optical Portal Zoom-Through!
  * - 17.81s–24.00s: Dedicated Three.js 3D Apple-Keynote Finale (`trailer/finale-stage.html`) — orbiting titanium
  *   & refractive crystal halo, sweeping horizon key-light, staggered metallic title reveal, live-typed CLI command,
@@ -558,7 +558,7 @@ def render_16x9(audio_wav):
                 td.text((68, 1012), label_str, font=F_PILL_16, fill=(248, 250, 252, 230))
             frame = Image.alpha_composite(frame.convert("RGBA"), txt_layer).convert("RGB")
 
-        # SECTION 3 (11.25s - 15.00s): Museum-Alabaster Split Studio (npx explainer-video shadcn-ui/ui -> 3D MacBook & Skyline)
+        # SECTION 3 (11.25s - 15.00s): Museum-Alabaster Split Studio (node core/cli.mjs shadcn-ui/ui -> 3D MacBook & Skyline)
         elif t < 32 * BEAT:
             lt = t - 24 * BEAT
             is_second = lt >= 4 * BEAT
@@ -572,7 +572,7 @@ def render_16x9(audio_wav):
             d.text((104, 274), "One command.", font=F_HEAD_16, fill=(20, 20, 19))
             d.text((104, 336), "Any repo to 3D film.", font=F_HEAD_IT_16, fill=(87, 83, 78))
 
-            cmd_full = "npx explainer-video shadcn-ui/ui"
+            cmd_full = "node core/cli.mjs shadcn-ui/ui"
             typed_n = min(len(cmd_full), max(1, int((lt / 0.72) * len(cmd_full))))
             d.line((108, 434, 680, 434), fill=(214, 211, 205), width=2)
             d.text((108, 462), "$ " + cmd_full[:typed_n], font=F_CMD_16, fill=(20, 20, 19))

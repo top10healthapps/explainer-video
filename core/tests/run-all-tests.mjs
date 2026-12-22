@@ -364,8 +364,8 @@ async function testDocsAndReadmes(styles) {
   for (const readmeName of readmeFiles) {
     const content = fs.readFileSync(path.join(REPO_ROOT, readmeName), "utf-8");
     assert.ok(!content.includes("#gh-dark-mode-only"), `${readmeName} must use <picture> instead of HTML #gh-dark-mode-only`);
-    assert.ok(content.includes("npx skills add doorlessai/explainer-video"), `${readmeName} must include skills.sh install command`);
-    assert.ok(!content.includes("npx github:doorlessai/explainer-video"), `${readmeName} must not display retired npx repo-to-video block`);
+    assert.ok(content.includes("npx skills add top10healthapps/explainer-video"), `${readmeName} must include skills.sh install command`);
+    assert.ok(!content.includes("npx github:top10healthapps/explainer-video"), `${readmeName} must not display retired npx repo-to-video block`);
     assert.ok(content.includes('id="sponsor-renoise"'), `${readmeName} must include Renoise sponsor anchor`);
     assert.ok(content.includes('id="sponsor-openspeaker"'), `${readmeName} must include OpenSpeaker sponsor anchor`);
     assert.ok(
@@ -405,12 +405,7 @@ async function testDocsAndReadmes(styles) {
     assert.ok(srcMatches.length >= 40, `Expected rich visual assets in ${readmeName}`);
     for (const m of srcMatches) {
       const rel = m[1];
-      if (rel.startsWith("https://doorlessai.github.io/explainer-video/")) {
-        const docsRel = rel.slice("https://doorlessai.github.io/explainer-video/".length);
-        const absDocsAsset = path.join(REPO_ROOT, "docs", docsRel);
-        assert.ok(fs.existsSync(absDocsAsset) && fs.statSync(absDocsAsset).size > 500, `Missing Pages asset for ${readmeName}: ${docsRel}`);
-        continue;
-      }
+      assert.ok(!/^https?:\/\/[^/]+\.github\.io\//.test(rel), `Use repo-local assets in ${readmeName}`);
       if (/^https?:\/\//.test(rel)) continue;
       const absAsset = path.resolve(path.dirname(path.join(REPO_ROOT, readmeName)), rel);
       assert.ok(fs.existsSync(absAsset) && fs.statSync(absAsset).size > 500, `Missing or empty asset in ${readmeName}: ${rel}`);
@@ -421,8 +416,8 @@ async function testDocsAndReadmes(styles) {
   assert.ok(trailerWebpSize > 500_000 && trailerWebpSize < 5_000_000, `trailer-hero.webp must stay under 5MB Camo limit (got ${trailerWebpSize})`);
   const galleryHtml = fs.readFileSync(path.join(REPO_ROOT, "docs/index.html"), "utf-8");
   assert.match(galleryHtml, /<title>[^<]*100\+ YouTube 3D & Animation Styles/);
-  assert.ok(galleryHtml.includes("npx skills add doorlessai/explainer-video"), "docs/index.html must feature skills.sh CLI install");
-  assert.ok(!galleryHtml.includes("npx github:doorlessai/explainer-video"), "docs/index.html must not feature retired npx repo-to-video input");
+  assert.ok(galleryHtml.includes("npx skills add top10healthapps/explainer-video"), "docs/index.html must feature skills.sh CLI install");
+  assert.ok(!galleryHtml.includes("npx github:top10healthapps/explainer-video"), "docs/index.html must not feature retired npx repo-to-video input");
   const inlineScripts = [...galleryHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)];
   assert.ok(inlineScripts.length >= 1, "Expected inline script in docs/index.html");
   for (const sm of inlineScripts) {
@@ -444,7 +439,7 @@ async function testRepoCliAndTrailer() {
 
   const { inspectLocalRepository, encodePayloadBase64Url } = await import("../repo-ingest.mjs");
   const payload = inspectLocalRepository(REPO_ROOT);
-  assert.equal(payload.fullName, "doorlessai/explainer-video");
+  assert.equal(payload.fullName, "top10healthapps/explainer-video");
   const encoded = encodePayloadBase64Url({
     ...payload,
     fullName: "vercel/ai",
@@ -459,8 +454,8 @@ async function testRepoCliAndTrailer() {
   const trailerQa = await runReadcheck({ target: path.join(REPO_ROOT, "core/trailer/index.html"), aspects: ["16:9", "9:16"], samples: 6 });
   assert.ok(trailerQa.passed, "Standalone trailer/index.html must pass dual-aspect readcheck");
 
-  const abs16 = path.join(REPO_ROOT, "out/showcase/launch-trailer-16x9.mp4");
-  assert.ok(fs.existsSync(abs16) && fs.statSync(abs16).size > 500_000, "Expected rendered trailer MP4: out/showcase/launch-trailer-16x9.mp4");
+  const abs16 = path.join(REPO_ROOT, "docs/trailer/launch-trailer-16x9.mp4");
+  assert.ok(fs.existsSync(abs16) && fs.statSync(abs16).size > 500_000, "Expected bundled trailer MP4: docs/trailer/launch-trailer-16x9.mp4");
   pass("npx repo-to-video CLI, custom payload QA, and 16:9 master sizzle trailer verified");
 }
 

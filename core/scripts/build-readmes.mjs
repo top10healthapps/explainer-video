@@ -14,7 +14,7 @@ import { LOCALES, SITE_PACKS, README_PACKS } from "./i18n-packs.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, "../..");
-const PAGES_ASSET_BASE = "https://doorlessai.github.io/explainer-video";
+
 
 function escapeHtml(value) {
   return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -34,7 +34,7 @@ function buildLangBar(activeLocale) {
   }).join(" · ");
 }
 
-function buildStyleGrid(stylesList, locale, galleryUrl, repoRel = "") {
+function buildStyleGrid(stylesList, locale, repoRel = "") {
   const useZh = locale === "zh-CN";
   let html = `<table width="100%">\n`;
   for (let i = 0; i < stylesList.length; i += 2) {
@@ -45,13 +45,11 @@ function buildStyleGrid(stylesList, locale, galleryUrl, repoRel = "") {
         const title = escapeHtml(useZh ? s.titleZh : s.titleEn);
         const tagline = escapeHtml(useZh ? s.taglineZh : s.taglineEn);
         html += `    <td width="50%" valign="top">\n`;
-        if (s.productionProfile && s.hasCard) {
+        if (s.hasCard) {
           html += `      <a href="${repoRel}styles/${s.id}/STYLE.md"><img src="${repoRel}docs/cards/${s.id}.webp" width="100%" alt="${title}" /></a><br/>\n`;
-        } else if (s.hasCard) {
-          html += `      <a href="${galleryUrl}"><img src="${PAGES_ASSET_BASE}/cards/${s.id}.webp" width="100%" alt="${title}" /></a><br/>\n`;
         } else {
           const demo = escapeHtml(useZh ? s.demoTitleZh : s.demoTitleEn);
-          html += `      <a href="${PAGES_ASSET_BASE}/demos/${s.id}/index.html">▶ ${demo}</a><br/>\n`;
+          html += `      <a href="${repoRel}docs/demos/${s.id}/index.html">▶ ${demo}</a><br/>\n`;
         }
         html += `      <a href="${repoRel}styles/${s.id}/STYLE.md"><b>${title}</b></a><br/>\n`;
         html += `      <sub>${tagline}</sub>`;
@@ -97,23 +95,23 @@ function buildLocaleReadme(locale, styles, stations) {
   const useZhAssets = locale === "zh-CN";
   const assetLang = useZhAssets ? "zh" : "en";
   const repoRel = locale === "en" ? "" : "../../";
-  const galleryUrl = locale === "en" ? `${PAGES_ASSET_BASE}/` : `${PAGES_ASSET_BASE}/?lang=${locale}`;
+  const galleryUrl = `${repoRel}styles/INDEX.md`;
 
   const byId = new Map(styles.map((s) => [s.id, s]));
   const featured = README_TOP12_IDS.map((id) => byId.get(id)).filter(Boolean);
 
   const featuredBlock =
     featured.length > 0
-      ? `${pack.featuredHeading}\n\n${pack.featuredQuote}\n\n` + buildStyleGrid(featured, locale, galleryUrl, repoRel) + `---\n\n`
+      ? `${pack.featuredHeading}\n\n${pack.featuredQuote}\n\n` + buildStyleGrid(featured, locale, repoRel) + `---\n\n`
       : "";
 
   const sponsorUrlHtml = "https://renoise.ai/?utm_medium=github&amp;utm_source=explainer-video-chen-202612";
   const openSpeakerUrlHtml = "https://openspeaker.ai/?r=403259&amp;s=explainer";
   const openSpeakerRow = pack.sponsorOpenSpeakerHtml
-    ? `\n<tr>\n<td width="140" align="center" valign="middle"><a id="sponsor-openspeaker"></a><a href="${openSpeakerUrlHtml}"><img src="${PAGES_ASSET_BASE}/readme/sponsors/openspeaker.png" alt="OpenSpeaker" width="64"><br><strong>OpenSpeaker</strong></a></td>\n<td>${pack.sponsorOpenSpeakerHtml}</td>\n</tr>`
+    ? `\n<tr>\n<td width="140" align="center" valign="middle"><a id="sponsor-openspeaker"></a><a href="${openSpeakerUrlHtml}"><img src="${repoRel}docs/readme/sponsors/openspeaker.png" alt="OpenSpeaker" width="64"><br><strong>OpenSpeaker</strong></a></td>\n<td>${pack.sponsorOpenSpeakerHtml}</td>\n</tr>`
     : "";
   const sponsorBlock = pack.sponsorRenoiseHtml
-    ? `<!-- project-sponsor:start -->\n<a id="project-sponsor"></a>\n\n#### ${pack.sponsorHeading} · [${pack.sponsorSupportCta}](https://telegram.me/CrazyKaomei)\n\n<table>\n<tr>\n<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="${sponsorUrlHtml}"><img src="${PAGES_ASSET_BASE}/readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>\n<td>${pack.sponsorRenoiseHtml}</td>\n</tr>${openSpeakerRow}\n</table>\n\n<!-- project-sponsor:end -->\n\n---\n\n`
+    ? `<!-- project-sponsor:start -->\n<a id="project-sponsor"></a>\n\n#### ${pack.sponsorHeading} · [${pack.sponsorSupportCta}](https://telegram.me/CrazyKaomei)\n\n<table>\n<tr>\n<td width="140" align="center" valign="middle"><a id="sponsor-renoise"></a><a href="${sponsorUrlHtml}"><img src="${repoRel}docs/readme/sponsors/renoise.png" alt="Renoise" width="64"><br><strong>Renoise</strong></a></td>\n<td>${pack.sponsorRenoiseHtml}</td>\n</tr>${openSpeakerRow}\n</table>\n\n<!-- project-sponsor:end -->\n\n---\n\n`
     : "";
 
   let stationBlocks = "";
@@ -134,16 +132,16 @@ function buildLocaleReadme(locale, styles, stations) {
     const highlights = handles.join(" · ");
     const banner = st.styles.every((s) => s.hasCard)
       ? buildThemedPicture(
-          `${PAGES_ASSET_BASE}/readme/stations/${st.id}-${assetLang}-dark.webp`,
-          `${PAGES_ASSET_BASE}/readme/stations/${st.id}-${assetLang}-light.webp`,
+          `${repoRel}docs/readme/stations/${st.id}-${assetLang}-dark.webp`,
+          `${repoRel}docs/readme/stations/${st.id}-${assetLang}-light.webp`,
           `${num} · ${label}`
         )
-      : `<img src="${PAGES_ASSET_BASE}/logo.svg" width="18" alt="" /> ${st.styles.length} ${sitePack.countSuffix} · ${pack.nav[0]}`;
+      : `<img src="${repoRel}docs/logo.svg" width="18" alt="" /> ${st.styles.length} ${sitePack.countSuffix} · ${pack.nav[0]}`;
 
     stationBlocks += `<a id="${st.id}"></a>\n<details>\n`;
     stationBlocks += `<summary><b>${num} · ${escapeHtml(label)}</b> &nbsp;<code>${st.styles.length} ${escapeHtml(sitePack.countSuffix)}</code> &nbsp;<sub>${highlights}</sub></summary>\n\n<br/>\n\n`;
-    stationBlocks += `<p align="center">\n  <a href="${galleryUrl}#${st.id}">\n  ${banner}\n  </a>\n</p>\n\n`;
-    stationBlocks += buildStyleGrid(st.styles, locale, galleryUrl, repoRel);
+    stationBlocks += `<p align="center">\n  <a href="${galleryUrl}">\n  ${banner}\n  </a>\n</p>\n\n`;
+    stationBlocks += buildStyleGrid(st.styles, locale, repoRel);
     stationBlocks += `</details>\n\n`;
   }
 
@@ -152,7 +150,7 @@ function buildLocaleReadme(locale, styles, stations) {
     .join("\n\n");
 
   const badgesBar = `<p align="center">
-  <a href="https://github.com/doorlessai/explainer-video/stargazers"><img src="https://img.shields.io/github/stars/doorlessai/explainer-video?style=flat-square&logo=github&color=18181b" alt="GitHub Stars" /></a>
+  <a href="https://github.com/top10healthapps/explainer-video/stargazers"><img src="https://img.shields.io/github/stars/top10healthapps/explainer-video?style=flat-square&logo=github&color=18181b" alt="GitHub Stars" /></a>
   <a href="#styles"><img src="https://img.shields.io/badge/YouTube_Styles-100%2B-ef4444?style=flat-square&logo=youtube&logoColor=white" alt="100+ YouTube Styles" /></a>
   <a href="${repoRel}LICENSE"><img src="https://img.shields.io/badge/License-MIT-16a34a?style=flat-square" alt="MIT License" /></a>
 </p>`;
@@ -169,18 +167,20 @@ ${badgesBar}
 
 ${pack.workflowLine}
 
+[Local setup · offline checks](${repoRel}docs/LOCAL_SETUP.md)
+
 <br/>
 
 ${pack.studioSub}
 
 [${pack.nav[1]}](#quick-start) · [${pack.guideNav}](https://x.com/AveryRunsAI/status/2129862667384897708) · [${pack.nav[2]}](#styles) · [${pack.nav[3]}](#faq) · [${pack.nav[5]}](#community)
 
-[**${pack.watchWithSound}**](${galleryUrl})
+[**${pack.watchWithSound}**](${repoRel}docs/trailer/launch-trailer-16x9.mp4)
 
 <br/>
 
-<a href="${galleryUrl}">
-  <img src="${PAGES_ASSET_BASE}/readme/trailer-hero.webp" width="100%" alt="Explainer Video — Official Launch Trailer" />
+<a href="${repoRel}docs/trailer/launch-trailer-16x9.mp4">
+  <img src="${repoRel}docs/readme/trailer-hero.webp" width="100%" alt="Explainer Video — Official Launch Trailer" />
 </a>
 
 </div>
@@ -210,7 +210,7 @@ ${pack.installPrompt}
 ${pack.skillsShDesc}
 
 \`\`\`bash
-npx skills add doorlessai/explainer-video
+npx skills add top10healthapps/explainer-video
 \`\`\`
 
 ${pack.step2Title}
@@ -232,12 +232,14 @@ ${pack.launchCreatePrompt}
 
 \`\`\`bash
 # One-line CLI install via skills.sh (Claude Code / Codex / Cursor / Antigravity)
-npx skills add doorlessai/explainer-video
+npx skills add top10healthapps/explainer-video
 
 # Or manual full-engine clone
-git clone https://github.com/doorlessai/explainer-video.git
+git clone https://github.com/top10healthapps/explainer-video.git
 cd explainer-video
-npm install
+npm ci
+# Local interactive gallery (Node 22+). Stop with Ctrl+C before continuing.
+node core/cli.mjs studio
 
 # Google Antigravity (loads Skill + Explainer Studio side-pane + director agent)
 agy plugin install .

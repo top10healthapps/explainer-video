@@ -15,14 +15,14 @@ Instead, this style mounts a genuine **Warp / Ghostty frosted-glass terminal (`b
 ## 4-Act Visual Choreography (20s Reference)
 1. **Act I · Aurora Glass Terminal & Block Banner (`0.0s–5.0s`)**
    - A full-scale translucent terminal window (`84%` viewport fill) tilts into place with subtle 3D CSS `perspective(1400px)` spring motion over an animated macOS aurora desktop and status bar.
-   - Features a multi-stop gradient block banner (`███ EXPLAINER CLI v3.0`), rapid syntax-highlighted command typing (`$ npx explainer-video@latest render --style 3d-launch`), and 3 pre-flight architecture cards.
+   - Features a multi-stop gradient block banner (`███ EXPLAINER CLI v3.0`), rapid syntax-highlighted command typing (`$ node core/cli.mjs render --style 3d-launch`), and 3 pre-flight architecture cards.
 2. **Act II · Blazing Multi-Thread Pipeline & Sparklines (`5.0s–10.0s`)**
    - Parallel emerald and cyan block progress bars surge to `100%` across `Three.js WebGL 140ms`, `Neural Voiceover 90ms`, and `-14 LUFS Master 55ms`.
    - Three live telemetry cards render deterministic inline `<svg>` CPU/GPU/jitter sparklines updating smoothly every frame.
 3. **Act III · Split-Workspace & Preview Player Reveal (`10.0s–15.0s`)**
    - The terminal shifts into split-workspace layout while a sleek **macOS Preview Player** window pops open with spring physics, displaying a live-animated 3D silicon AI chip & rocket launch render plus `✓ Saved out/launch-1080p.mp4 (4.2 MB)`.
 4. **Act IV · Hero `npm i -g` Install Card (`15.0s–20.0s`)**
-   - Consolidates into a bold developer CTA window spotlighting `$ npm i -g explainer-video`, `★ 32.8k GitHub Stars`, `MIT Open Source`, and `16:9 + 9:16 Native` badges.
+   - Consolidates into a bold developer CTA window spotlighting `$ node core/cli.mjs list`, `★ 32.8k GitHub Stars`, `MIT Open Source`, and `16:9 + 9:16 Native` badges.
 
 ## Dual-Aspect Layout Strategy (`16:9` & `9:16`)
 - **`16:9` Landscape (`1920×1080`)**:
@@ -44,13 +44,13 @@ Instead, this style mounts a genuine **Warp / Ghostty frosted-glass terminal (`b
 | Timestamp | SFX Stem | Visual Trigger |
 | :---: | :--- | :--- |
 | `0.20s` | `whoosh` | Aurora desktop & frosted glass Warp window 3D entrance |
-| `0.65s` | `type_tick` | Rapid `npx explainer-video@latest` syntax-colored typing |
+| `0.65s` | `type_tick` | Rapid `node core/cli.mjs` syntax-colored typing |
 | `1.35s` | `ping` | Pre-flight engine inspector tiles lock into place |
 | `5.00s` | `shutter` | Flash transition into 16-worker parallel compile bars |
 | `6.40s` | `chime` | `[██████████] 100%` emerald completion lock |
 | `10.00s` | `whoosh` | Split-workspace horizontal/vertical window glide |
 | `10.70s` | `pop` | macOS Preview Player 3D Rocket & Chip viewport pop-in |
-| `15.00s` | `sub_hit` | Final hero `npm i -g explainer-video` install lockup |
+| `15.00s` | `sub_hit` | Final hero `node core/cli.mjs list` install lockup |
 | `15.90s` | `chime` | `✓ READY TO RUN` & GitHub Star badge highlight |
 
 ## Performance & Capture Notes

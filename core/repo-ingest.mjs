@@ -1,6 +1,6 @@
 /**
  * explainer-video · core/repo-ingest.mjs
- * Zero-config repository & URL metadata resolver for `npx explainer-video <repo-or-url>`:
+ * Zero-config repository & URL metadata resolver for `node core/cli.mjs <repo-or-url>`:
  * - Accepts `owner/repo`, `https://github.com/owner/repo`, local directory (`.` or `/path`), or any HTTPS URL.
  * - Extracts repo name, tagline, star count, primary language, license, and smart install command.
  * - Encodes deterministic UTF-8 base64url `?payload=` query string for live 3D launch templates.
@@ -47,6 +47,7 @@ export function parseGitHubSlug(input) {
 
 function inferInstallCommand({ fullName, name, language, pkgJson }) {
   if (pkgJson && typeof pkgJson === "object") {
+    if (pkgJson.name === "explainer-video" && pkgJson.bin?.["explainer-video"] === "./core/cli.mjs") return "node core/cli.mjs list";
     if (pkgJson.bin && pkgJson.name) return `npx ${pkgJson.name}`;
     if (pkgJson.name && !pkgJson.private) return `npm i ${pkgJson.name}`;
   }
