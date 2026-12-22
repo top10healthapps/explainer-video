@@ -38,7 +38,7 @@ The equivalent assembler command is node core/cli.mjs longform assemble "$P". Ad
 
 ## Shared footage for any style
 
-Read channels/wendover-productions/FOOTAGE_DNA.md, FOOTAGE_SOURCES.md and LICENSE_POLICY.md. Default mount is /Volumes/Extreme SSD/YOUTUBE/FOOTAGE-LIBRARY. Set FOOTAGE_ROOT to change it. Initialization refuses to simulate an absent volume. Repository and local workspaces never store a copy of the library. Check item rights and source policies before use. Keys are optional environment variables PEXELS_API_KEY, PIXABAY_API_KEY and DVIDS_API_KEY. Use only for specific editorial needs.
+Read channels/wendover-productions/FOOTAGE_DNA.md, FOOTAGE_SOURCES.md and LICENSE_POLICY.md. Default mount is /Volumes/Extreme SSD/YOUTUBE/HP CHANNELS/FOOTAGE-LIBRARY. Set FOOTAGE_ROOT to change it. Initialization refuses to simulate an absent volume. Repository and local workspaces never store a copy of the library. Check item rights and source policies before use. Keys are optional environment variables PEXELS_API_KEY, PIXABAY_API_KEY and DVIDS_API_KEY. Use only for specific editorial needs.
 
 ```sh
 node core/cli.mjs footage init
