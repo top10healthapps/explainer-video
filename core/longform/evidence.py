@@ -120,6 +120,7 @@ def audit(rows, claims, assets, root, preview, today=None):
         errors.append("Unlinked evidence")
     seen = set()
     last = None
+    slide = False
     for r in rows:
         tag = f"Shot {r['id']} "
         kind = r.get("kind")
@@ -133,6 +134,18 @@ def audit(rows, claims, assets, root, preview, today=None):
         if layout and layout == last:
             errors.append(tag + "consecutive layout")
         last = layout
+        card = (
+            kind in {"type", "chart", "document", "diagram"} or r.get("slide") is True
+        )
+        if card and slide:
+            errors.append(tag + "consecutive slides")
+        slide = card
+        if kind == "illustration" and not (r.get("prompt") and r.get("generatedBy")):
+            errors.append(tag + "missing illustration provenance")
+        if kind in MAP and not (r.get("terrainSource") and r.get("spotlightTarget")):
+            errors.append(tag + "missing relief or spotlight brief")
+        if kind == "simulation" and not r.get("sceneSource"):
+            errors.append(tag + "missing scene source")
         if r.get("map_required") is not (kind in MAP):
             errors.append(tag + "map justification mismatch")
         if r.get("preferred_media") != kind and not r.get("changeReason"):
@@ -156,6 +169,8 @@ def audit(rows, claims, assets, root, preview, today=None):
     total = max(0.001, sum(r["end"] - r["start"] for r in rows))
     real = mix["footage"] / total
     maps = sum(mix[k] for k in MAP) / total
+    if mix["type"] / total > production["visual"]["maxType"]:
+        errors.append("Typography over budget")
     if real < production["visual"]["minFootage"]:
         errors.append("Insufficient live footage")
     if maps > production["visual"]["maxMap"] + 1e-8:

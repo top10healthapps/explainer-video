@@ -20,7 +20,7 @@
   "duration": 24,
   "id": "spotlight-map-flyover-wendover-productions-30min",
   "order": 133,
-  "version": "2.0.0",
+  "version": "3.0.0",
   "baseStyle": "spotlight-map-flyover",
   "channelProfile": "wendover-productions",
   "category": "longform-documentary",

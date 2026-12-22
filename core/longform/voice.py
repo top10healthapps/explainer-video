@@ -18,6 +18,9 @@ def stamp(seconds):
 
 
 def render(script, dest):
+    from dna import require
+
+    require(dest)
     dest.mkdir(parents=True, exist_ok=True)
     options = rt.SessionOptions()
     options.intra_op_num_threads = 3

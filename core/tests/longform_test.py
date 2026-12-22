@@ -134,6 +134,62 @@ class TestDocumentary(unittest.TestCase):
             )
             library.db.close()
 
+    def test_selection(self):
+        dna = prod.dna
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            with self.assertRaises(ValueError):
+                dna.require(p)
+            data = {k: {f: f + k for f in dna.FIELDS} for k in "ABC"}
+            lib.write(p / "concepts.json", data)
+            dna.main("select", p, "C", "Chọn C")
+            self.assertEqual(dna.require(p), data["C"])
+            data["C"]["angle"] = "changed"
+            lib.write(p / "concepts.json", data)
+            with self.assertRaises(ValueError):
+                dna.require(p)
+            data["B"]["question"] = data["A"]["question"]
+            lib.write(p / "concepts.json", data)
+            with self.assertRaises(ValueError):
+                dna.options(p)
+
+    def test_history(self):
+        dna = prod.dna
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp)
+            data = {k: {f: f + k for f in dna.FIELDS} for k in "ABC"}
+            lib.write(p / "concepts.json", data)
+            dna.main("select", p, "B", "B")
+            with patch.object(dna, "history", return_value=p / "history"):
+                dna.record(p, True)
+                self.assertFalse((p / "history").exists())
+                dna.record(p, False)
+                self.assertEqual(
+                    json.loads(next((p / "history").glob("*.json")).read_text()),
+                    data["B"],
+                )
+
+    def test_slide_and_generated_media(self):
+        rows = []
+        for i, k in enumerate(["chart", "document", "illustration", "type"]):
+            r = dict.fromkeys(prod.evidence.FIELDS, "description")
+            r.update(
+                id=i,
+                kind=k,
+                layout=k,
+                start=i,
+                end=i + 1,
+                map_required=False,
+                preferred_media=k,
+                text="narration",
+                claims=[],
+            )
+            rows.append(r)
+        errors = prod.evidence.audit(rows, {}, {}, Path("."), True)["errors"]
+        self.assertIn("Shot 1 consecutive slides", errors)
+        self.assertIn("Shot 2 missing illustration provenance", errors)
+        self.assertIn("Typography over budget", errors)
+
     def test_program_gate(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td)
@@ -258,6 +314,7 @@ class TestDocumentary(unittest.TestCase):
                     claims=list(claims),
                 )
                 rows.append(r)
+            rows[1].update(terrainSource="DEM", spotlightTarget="terminal")
             rows[0]["asset"] = key
 
             def check():

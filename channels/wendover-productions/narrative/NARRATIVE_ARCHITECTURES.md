@@ -1,0 +1,2 @@
+# Story structures
+Follow an object when handoffs matter. Investigate a mystery when multiple explanations compete. Trace a history when decisions compound. Reconstruct an incident when order changes the outcome. Explain a system when dependencies matter. Track costs for economic incentives. Trace geographic constraints for inaccessible networks. Compare cases with defensible baselines. Examine a failure against its design goal. Change one condition in a labeled counterfactual. Combine structures only where the transition resolves a question.

@@ -1,0 +1,2 @@
+# Ways in
+Hawaii opens with an ordinary shelf in an isolated place. Botswana tests a resource-curse expectation. Channel Tunnel revisits an inauguration. Airport Lounge starts at a particular airport. California rail contrasts a dated promise with progress. National parks starts with a landmark in trouble. Firefighting reconstructs a specific incident. Dams begins at an apparently ordinary lake. Military Base tests a legal contradiction. Choose or invent an opening supported by this episode's evidence. Never transplant a transcript line.

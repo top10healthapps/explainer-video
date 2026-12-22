@@ -1,0 +1,2 @@
+# Full-bleed hybrid
+Use profiles/visual-routing.json and production-profile.json. Target 35% real footage, 25% Three.js, 15% illustration, 15% maps, 5% data, 4% documents or archive and 1% stand-alone type by time. Favor evidence. Keep at least 30% live, at most 15% mapped and at most 1% pure type. No consecutive slides. Use type on stepped black plates over moving subjects sparingly. Track one recognizable object across scale changes. Read THREEJS_SCENES.md, SPOTLIGHT_MAP.md, IMAGEGEN_DIRECTION.md and FOOTAGE_DNA.md before storyboarding.

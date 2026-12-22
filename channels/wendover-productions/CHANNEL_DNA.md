@@ -1,6 +1,6 @@
-# Wendover Productions · long-form editorial profile v2.0
+# Wendover Productions · long-form editorial profile v3.0
 
-Follow [the v2 evidence and edit contract](V2.md) for every export, including previews.
+Read [editorial identity](EDITORIAL_DNA.md), [POV](POV_DNA.md) and [Video DNA](video-dna/VIDEO_DNA_GENERATOR.md) first. Follow [approval](video-dna/APPROVAL_GATE.md) before production. The [evidence and edit contract](V2.md) still applies except where [v3 visuals](visual/VISUAL_DNA.md) supersede it. Review [script](qa/SCRIPT_QA.md), [visuals](qa/VISUAL_FIDELITY_QA.md) and [repetition](qa/REPETITION_QA.md) before export.
 
 Use the observed narrative techniques to produce an original English documentary. The nine references describe patterns in published scripts. They provide neither a reusable voice nor an asset library. Write original narration and research new evidence.
 

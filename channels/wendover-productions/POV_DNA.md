@@ -1,0 +1,2 @@
+# Point of view
+The narrator investigates systems without attributing motives without evidence. An episode chooses a primary lens, such as engineering reliability, territorial control, network geography or receiver economics. Name which question that lens answers. Secondary perspectives enter when they change the explanation. A camera angle or pronoun alone does not change POV. For a harbor story, follow the box up to the gate, switch to the rail customer to test network access and return to the destination address.
