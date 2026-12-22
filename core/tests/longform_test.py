@@ -183,8 +183,128 @@ class TestDocumentary(unittest.TestCase):
                     ],
                 )
                 (p / "fixture.mp4").touch()
-                self.assertEqual(bool(prod.check(p)), duration in (1619, 1981))
-            self.assertFalse(prod.check(p, preview=True))
+                errors = prod.check(p)
+                self.assertEqual(
+                    "Narration outside 27–33 minutes" in errors,
+                    duration in (1619, 1981),
+                )
+                self.assertIn("Insufficient live footage", errors)
+            self.assertIn("Insufficient live footage", prod.check(p, preview=True))
+
+    def test_semantic_priority(self):
+        shot = prod.plan(
+            [
+                dict(
+                    start=0,
+                    end=6,
+                    text="City route",
+                    subject="worker",
+                    action="unloads",
+                )
+            ]
+        )[0]
+        self.assertEqual(shot["kind"], "footage")
+        self.assertIn("worker unloads", prod.evidence.searches(shot))
+        self.assertEqual(
+            prod.plan(
+                [dict(start=0, end=5, text="At the city harbor workers unload fruit")]
+            )[0]["kind"],
+            "footage",
+        )
+
+    def test_frame_reuse(self):
+        with patch("subprocess.check_output", return_value=bytes(range(256)) * 32):
+            r = prod.evidence.decoded(
+                "film", [dict(id=1, start=0, end=1), dict(id=2, start=1, end=2)]
+            )
+            self.assertEqual(r["duplicatePairs"], [[1, 2]])
+
+    def test_evidence_and_duration_mix(self):
+        from datetime import date
+        from hashlib import sha256
+
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "asset").write_bytes(b"verified")
+            key = sha256(b"verified").hexdigest()
+            assets = {key: dict(path="asset", rightsOK=True)}
+            claims = {
+                str(i): dict(
+                    claim="claim",
+                    source=f"https://example.org/{i}",
+                    publisher=str(i),
+                    published="2026-01-01",
+                    checked="2026-01-02",
+                    period="2025",
+                    locator="p.1",
+                    type="estimate",
+                )
+                for i in range(10)
+            }
+            rows = []
+            for i, (start, end, kind) in enumerate(
+                [(0, 30, "footage"), (30, 45, "route"), (45, 100, "chart")]
+            ):
+                r = dict.fromkeys(prod.evidence.FIELDS, "example")
+                r.update(
+                    start=start,
+                    end=end,
+                    kind=kind,
+                    preferred_media=kind,
+                    layout=kind,
+                    map_required=kind == "route",
+                    id=i,
+                    text="caption",
+                    claims=list(claims),
+                )
+                rows.append(r)
+            rows[0]["asset"] = key
+
+            def check():
+                return prod.evidence.audit(
+                    rows, claims, assets, root, False, date(2026, 1, 3)
+                )["errors"]
+
+            self.assertEqual(check(), [])
+            rows[0]["end"] = rows[1]["start"] = 29
+            self.assertIn("Map overuse", check())
+            self.assertIn("Insufficient live footage", check())
+            (root / "asset").write_bytes(b"changed")
+            self.assertIn("Shot 0 asset checksum", check())
+            claims["0"]["published"] = "2016-01-01"
+            self.assertTrue(any("freshness" in e for e in check()))
+            claims["0"]["freshnessReason"] = "historical context"
+            self.assertFalse(any("freshness" in e for e in check()))
+            for c in claims.values():
+                c["publisher"] = "agency"
+            self.assertIn("Review dominant publisher", check())
+
+    def test_search_retries(self):
+        with tempfile.TemporaryDirectory() as td, patch.object(
+            prod, "Library"
+        ) as library:
+            path = Path(td) / "board.json"
+            lib.write(
+                path,
+                prod.plan(
+                    [
+                        dict(
+                            start=0,
+                            end=5,
+                            text="driver",
+                            subject="truck",
+                            action="unloads",
+                            location="Bronx",
+                        )
+                    ]
+                ),
+            )
+            library.return_value.pick.return_value = []
+            prod.collect(path, 1)
+            shot = json.loads(path.read_text())[0]
+            self.assertEqual(shot["status"], "needs-search")
+            self.assertIn("Bronx truck unloads", shot["attempts"])
+            self.assertGreaterEqual(library.return_value.pick.call_count, 3)
 
 
 if __name__ == "__main__":
