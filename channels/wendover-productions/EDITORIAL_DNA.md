@@ -1,0 +1,2 @@
+# Editorial identity
+Start with an observable fact or documented puzzle. Explain how the underlying system works for a curious general audience. Establish who chooses, who bears the cost, and which physical, historical or institutional constraints matter. Use evidence to test an explanation. Leave real uncertainty visible. Use original phrasing, restrained wit and the voice calibration in VOICE_DNA.md. Keep the channel's method consistent while changing the episode's question and way of discovering the answer.

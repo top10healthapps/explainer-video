@@ -2,6 +2,19 @@
 
 For spotlight-map-flyover-wendover-productions-30min read this guide before writing. Resolve symlinks on SKILL.md and go up two directories from the skill folder to the complete engine checkout. Use that copy for CLI, MCP, media and render work. The 24-second gallery preview is a framing test. It is never the documentary deliverable.
 
+## Mandatory first step for every new story, including previews
+
+Read channels/wendover-productions/CHANNEL_DNA.md and video-dna/VIDEO_DNA_GENERATOR.md. The agent develops three researched proposals before scripting. Write concepts.json outside the repository. Run the following commands from the engine checkout, pausing after propose. Show the comparison in the user's language. Only record a choice the user explicitly made. Preserve the choice and the exact brief throughout production.
+
+```sh
+node core/cli.mjs longform propose "$P"
+# Wait for the user. CHOICE is A, B or C. REPLY is their selection.
+node core/cli.mjs longform select "$P" "$CHOICE" "$REPLY"
+node core/cli.mjs longform selected "$P"
+```
+
+After selection, follow visual/VISUAL_DNA.md, including the built-in Codex ImageGen workflow. Do not convert proposal alternatives into a mandatory eight-beat script. The steps below now apply to the selected concept only.
+
 ## Setup
 
 Use Node 22+, Python 3.11, curl, FFmpeg and ffprobe. Run from the repository. Use a project folder outside tracked directories. Keep secrets in the environment. Do not publish local files, tokens, footage, private transcripts or scripts.

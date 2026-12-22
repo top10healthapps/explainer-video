@@ -14,6 +14,7 @@ from settings import ROOT, production, voice, pacing, footage, routes, read
 
 sys.path.insert(0, str(ROOT / "core/footage"))
 import evidence
+import dna
 from library import Library, rights, write, probe, DEFAULT
 
 
@@ -130,6 +131,10 @@ def collect(path, limit):
 
 def check(project, preview=False):
     errors = []
+    try:
+        dna.require(project)
+    except (OSError, ValueError) as exc:
+        errors.append(str(exc))
     rows = read(project / "storyboard.json")
     v = read(project / "voice-profile.json")
     cfg = production["duration"]
@@ -176,6 +181,9 @@ def check(project, preview=False):
             "factualAccuracy",
             "visualMatch",
             "dualAspect",
+            "approvedQuestionAnswered",
+            "visualFidelity",
+            "repetitionReviewed",
         ]:
             if review.get(key) is not True:
                 errors.append("Review " + key)
@@ -356,6 +364,7 @@ def assemble(project, preview=False, portrait=False):
             dest / "quality-report.json",
             dict(**read(project / "quality-report.json"), media=info, frames=audit),
         )
+        dna.record(project, preview)
         tmp.rename(final)
     print(final)
 
@@ -369,6 +378,8 @@ if __name__ == "__main__":
     p.add_argument("--portrait", action="store_true")
     a = p.parse_args()
     folder = a.project
+    if a.action in ("plan", "collect"):
+        dna.require(folder)
     board = folder / "storyboard.json"
     if a.action == "plan":
         if board.exists():

@@ -1,0 +1,2 @@
+# Present before writing
+Show A/B/C titles, question, POV, unique angle, opening scene and sample words, progression, turns, ending, research risks, visual plan and time. Compare audience value, specificity, evidence and availability of appropriate imagery. Recommend one with a reason. Check recentMatches and vary recurring devices where appropriate. Ask which option to take and stop. If the user already chose from the proposals, use that choice. Do not select the recommendation automatically.

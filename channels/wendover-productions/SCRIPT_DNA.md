@@ -1,4 +1,6 @@
-# Four documentary structures
+# Four documentary examples
+
+Choose freely from narrative/NARRATIVE_ARCHITECTURES.md or devise a structure for the question. These examples are optional.
 
 Choose a primary structure by asking what explains the surprising outcome. Combine two only when a second causal question follows from the first.
 

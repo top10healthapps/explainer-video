@@ -56,6 +56,9 @@ function printHelp() {
 
   STUDIO & ENGINE COMMANDS:
     node core/cli.mjs footage search "ocean waves"   Find local and licensed stock candidates
+    node core/cli.mjs longform propose dir           Validate and present A/B/C concepts, then wait
+    node core/cli.mjs longform select dir A "reply" Record the explicit choice
+    node core/cli.mjs longform selected dir          Read approved brief
     node core/cli.mjs longform voice script.txt dir  Calibrate Kokoro and time narration
     node core/cli.mjs longform plan dir              Draft a shot list from measured narration
     node core/cli.mjs longform collect dir           Collect candidate footage for review
