@@ -11,7 +11,7 @@ def read(p):
 
 production = read(ROOT / "styles" / STYLE / "production-profile.json")
 folder = ROOT / "channels" / production["channel"] / "profiles"
-voice = read(folder / "voice-profile.json")
+voice = read(ROOT / "channels/doc/voice-v2.json")
 pacing = read(folder / "pacing-profile.json")
 routes = read(folder / "visual-routing.json")
 footage = read(folder / "footage-profile.json")

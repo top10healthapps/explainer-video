@@ -11,7 +11,7 @@ description: >-
 
 # Explainer Video Studio (`explainer-video`)
 
-**DOC Voice DNA v2.0 applies to every DOC style.** Read [channel voice policy](../../channels/doc/VOICE_DNA.md) before narration. Require explicit approval of the 60-second reference before use. Route all DOC narration through the shared longform voice command. This overrides generic TTS instructions.
+**DOC Voice DNA v2.1 applies to every DOC style.** Read [channel voice policy](../../channels/doc/VOICE_DNA.md) before narration. Use approved Version B with measured pauses across DOC. Reuse the channel approval while valid. Require a new 60-second approval only for a changed or missing reference. Route all DOC narration through the shared longform voice command. This overrides generic TTS instructions.
 
 **DOC v3.1 takes precedence.** For every DOC style including previews, read channels/wendover-productions/script-review/SCRIPT_REVIEW.md first. Choose A/B/C, write, review and sync, then STOP for separate explicit script approval. Until then prohibit TTS, assets, ImageGen, footage acquisition, storyboarding, rendering and assembly. Apply Wendover storytelling only to its own profile. Visual Engine v4 starts after script approval.
 

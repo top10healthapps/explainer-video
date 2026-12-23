@@ -22,7 +22,7 @@ def digest(path):
 def identity():
     if os.getenv('KOKORO_VOICE', CFG['voice']) != CFG['voice']:
         raise ValueError('DOC speaker override refused')
-    files = [PROFILE, Path(__file__), ROOT/'core/longform/voice.py',
+    files = [PROFILE, Path(__file__), ROOT/'core/longform/voice.py', ROOT/'core/longform/prosody.py',
              ROOT/'.venv/model.onnx', ROOT/'.venv/voices.bin']
     return {**CFG, 'pacing':pacing, 'sha256':{f.name:digest(f) for f in files}}
 
@@ -81,35 +81,23 @@ def master(src, dst):
 
 def audition(project):
     import review
-    import numpy as np
-    import soundfile as sf
     key = review.require(project,project/'script.txt')
     profile = identity()
-    say = synthesizer()
-    parts, words = [], 0
-    sr = CFG['sampleRate']
-    from voice import split_script
-    for tag, text in split_script(project/"script.txt"):
-        samples,_ = say(text,tag)
-        if sum(map(len,parts))+len(samples)>60*sr:
-            break
-        parts.append(samples)
-        words += len(text.split())
-    if not CFG['range'][0]<=words<=CFG['range'][1] or sum(map(len,parts))<57*sr:
-        raise ValueError('Choose a representative 57–60 second excerpt')
     import tempfile
+    from voice import generate
     BANK.mkdir(parents=True,exist_ok=True)
-    folder = Path(tempfile.mkdtemp(prefix='v2-'+key[:8]+'-',dir=BANK))
-    raw = folder/'dry.wav'
-    audio = np.concatenate(parts)
-    sf.write(raw,np.pad(audio,(0,60*sr-len(audio))),sr)
-    master(raw,folder/'reference.wav')
+    folder = Path(tempfile.mkdtemp(prefix='v2.1-'+key[:8]+'-',dir=BANK))
+    rows = generate(project/'script.txt',folder,True)
+    words = sum(len(row['text'].split()) for row in rows)
+    seconds = rows[-1]['endFrame']/CFG['sampleRate']
+    if not CFG['range'][0]<=words<=CFG['range'][1] or seconds<57:
+        raise ValueError('Choose a representative 57–60 second excerpt')
     mp3 = folder/'DOC-Voice-v2-60s.mp3'
     subprocess.run(['ffmpeg','-v','error','-y','-i',str(folder/'reference.wav'),'-b:a','160k',str(mp3)],check=True)
-    record = dict(profile=profile,script=key,words=words,seconds=60,spokenSeconds=len(audio)/sr,
+    record = dict(profile=profile,script=key,words=words,seconds=60,spokenSeconds=seconds,
                   reference=digest(folder/'reference.wav'),sample=digest(mp3))
     (folder/'candidate.json').write_text(json.dumps(record,indent=2))
-    print(mp3,words,len(audio)/sr,record['sample'])
+    print(mp3,words,seconds,record['sample'])
 
 
 def validate(folder, sample):
