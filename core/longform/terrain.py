@@ -78,22 +78,27 @@ def relief(cache,window,out):
     edge=np.logical_or.reduce([water!=np.roll(water,k,axis=j) for j in (0,1) for k in (-1,1)])
     edge[[0,-1],:]=False
     edge[:,[0,-1]]=False
-    relief[edge]=[87,155,158]
+    from PIL import ImageFilter
+    shore=Image.fromarray(edge.astype('uint8')*255)
+    halo=np.asarray(shore.filter(ImageFilter.GaussianBlur(6)),dtype=float)
+    relief+=halo[:,:,None]*np.array([.3,2.4,3.1])
+    relief[edge]=[107,224,235]
     out.parent.mkdir(exist_ok=True,parents=True)
     tmp=out.with_suffix(f".{os.getpid()}.tmp")
     Image.fromarray(np.uint8(np.clip(relief,0,255))).save(tmp,format='PNG')
     tmp.replace(out)
 
 
-def prepare(row,folder,root,portrait):
-    points,window=projection(row["geoPoints"],portrait)
+def prepare(row,folder,root,portrait,points=None,window=None):
+    if window is None:
+        points,window=projection(row["geoPoints"],portrait)
     if row['kind']=='map' and row.get('mapPurpose')=='location':
         if len(points)!=1:
             raise ValueError("Use one waypoint for a locator")
         row['locationPoint']=points[0]
     else:
         row['routePoints']=points
-    key=hashlib.sha256(json.dumps(window).encode()).hexdigest()[:20]
+    key=hashlib.sha256(json.dumps([5,window]).encode()).hexdigest()[:20]
     path=Path('visual-v4')/f"terrain-{key}.png"
     if not (folder/path).is_file():
         relief(root/'Natural-Terrain'/'tiles',window,folder/path)

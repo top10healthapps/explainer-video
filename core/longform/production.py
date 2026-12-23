@@ -140,6 +140,9 @@ def collect(path, limit):
 def check(project, preview=False):
     errors = []
     try:
+        if (project/'doc.json').exists():
+            import doc_voice
+            doc_voice.verify(project)
         dna.require(project)
     except (OSError, ValueError) as exc:
         errors.append(str(exc))
@@ -395,6 +398,8 @@ if __name__ == "__main__":
         dna.require(folder)
         import review
         review.require(folder)
+        import doc_voice
+        doc_voice.verify(folder)
     board = folder / "storyboard.json"
     if a.action != "plan":
         visual.render(folder, a.portrait)

@@ -11,11 +11,15 @@ description: >-
 
 # Explainer Video Studio (`explainer-video`)
 
+**DOC Voice DNA v2.0 applies to every DOC style.** Read [channel voice policy](../../channels/doc/VOICE_DNA.md) before narration. Require explicit approval of the 60-second reference before use. Route all DOC narration through the shared longform voice command. This overrides generic TTS instructions.
+
 **DOC v3.1 takes precedence.** For every DOC style including previews, read channels/wendover-productions/script-review/SCRIPT_REVIEW.md first. Choose A/B/C, write, review and sync, then STOP for separate explicit script approval. Until then prohibit TTS, assets, ImageGen, footage acquisition, storyboarding, rendering and assembly. Apply Wendover storytelling only to its own profile. Visual Engine v4 starts after script approval.
 
 Turn any topic, article, codebase, or voiceover into a broadcast-grade **1080p H.264 MP4 explainer video** drawn 100% in deterministic code (`HTML5 + HiDPI Canvas + SVG + Three.js`) with **$0 image/video generation API cost**.
 
 ## Long-form documentary and shared footage
+
+For every Wendover 30min project apply [Map Engine v5.0](references/map-v5.md) to all map shots, including custom renders. Use the shared channel voice profile and compare a sibilant passage with the previous episode before mastering.
 
 When the user requests `spotlight-map-flyover-wendover-productions-30min` or a 30-minute Wendover documentary, follow [long-form production](references/longform-production.md) first. This route supersedes demo-length defaults and generic voice settings. Apply Channel DNA v3.0. Research and present three distinct Video DNA options, then stop for a choice before writing the script or producing media. Honor an explicit existing choice. Use verified footage, Three.js and disclosed ImageGen illustrations. Use the separate base style for pure code. Complete the full editorial workflow, including QA. Rendering a template alone produces only a preview. Keep the original `spotlight-map-flyover` workflow unchanged for other requests.
 

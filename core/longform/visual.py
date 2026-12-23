@@ -7,6 +7,7 @@ import re
 import subprocess
 import tempfile
 import terrain
+import map_v5
 
 from settings import ROOT, STYLE, read, footage
 
@@ -27,7 +28,7 @@ def model(text):
 
 
 def design(row, beat, index):
-    for key in ('model','lighting','camera','setting','origin','destination','routePoints',
+    for key in ('mapMode','boundary','alternative','sites','sections','imagery','routeType','routeSource','model','lighting','camera','setting','origin','destination','routePoints',
                 'routeTimes','mapPurpose','terrainSource','terrainFile','spotlightTarget',
                 'locationPoint','geoPoints','weather','environmentFile','visualMode','visualReference','cameraLocked','reuseReason'):
         if key in beat:
@@ -99,7 +100,7 @@ def render(folder, portrait=False):
     rows=read(board)
     root=None
     out=folder/'visual-v4'
-    dependencies=[ENGINE/'scenes.mjs', ENGINE/'render.mjs',
+    dependencies=[ENGINE/'map-v5.mjs',ENGINE/'scenes.mjs', ENGINE/'render.mjs',
                   ROOT/'styles/spotlight-map-flyover/demo/index.html',
                   ROOT/'styles'/STYLE/'templates/reference-scene.mjs',
                   ROOT/'styles'/STYLE/'templates/course.mjs']
@@ -115,10 +116,10 @@ def render(folder, portrait=False):
         try:
             if r['kind'] in ('map','globe','route') and r.get('geoPoints'):
                 root=root or install()
-                terrain.prepare(r,folder,root,portrait)
+                map_v5.prepare(r,folder,root,portrait)
             spec={k:r[k] for k in ('kind','model','subject','action','setting','camera','lighting','text',
                 'origin','destination','routePoints','routeTimes','locationPoint','spotlightTarget',
-                'weather','start','end','terrainSource','mapPurpose') if k in r}
+                'mapMode','overlays','sections','routeType','routeSource','weather','start','end','terrainSource','mapPurpose') if k in r}
             spec.update(portrait=portrait,version=4,build=build)
             if r['kind']=='simulation':
                 if r.get('model') not in CAT:
@@ -150,6 +151,10 @@ def render(folder, portrait=False):
                     key=(name,options[0],r['lighting'])
                 seen.add(key)
             else:
+                if not r.get('geoPoints'):
+                    raise ValueError('Map v5 requires WGS84 geoPoints')
+                spec.update(version=5)
+                r['mapEngine']='5.0'
                 validate_map(r)
             for k in ('terrainFile','environmentFile','visualReference'):
                 if r.get(k):
@@ -174,7 +179,7 @@ def render(folder, portrait=False):
             else:
                 r.update(routeVisible=report['course'])
             save(board,rows)
-        except (ValueError, TypeError, OSError, subprocess.CalledProcessError) as exc:
+        except (KeyError, ValueError, TypeError, OSError, subprocess.CalledProcessError) as exc:
             r.update(visualStatus='needs-review',approved=False)
             save(board,rows)
             errors.append(f"Shot {r['id']}: {exc}")

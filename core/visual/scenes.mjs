@@ -176,6 +176,7 @@ function mapFrame(st,t,spec,relief,drawCourse,attempt){
   const dur=spec.end-spec.start;
   if(relief.width<W||relief.height<H||Math.abs(relief.width/relief.height-W/H)>.005)
     throw Error('Terrain must match aspect and meet native resolution');
+  if(spec.mapMode) return mapV5(st,t,spec,relief,attempt);
   c.drawImage(relief,0,0,W,H);
   const pts=spec.kind==='map'&&spec.mapPurpose==='location'?[spec.locationPoint]:spec.routePoints;
   const labels=pts.length===1?[spec.spotlightTarget]:[spec.origin,spec.destination];
@@ -223,6 +224,7 @@ export function scene(spec,attempt){
   const cfg={...spec,terrainFile:undefined,visualReference:undefined};
   return `<!doctype html><body><script type="module">
   import { ExplainerStage } from '/core/runtime/stage.js';
+  import { mapV5 } from "/core/visual/map-v5.mjs";
   import { drawCourse } from '/styles/spotlight-map-flyover-wendover-productions-30min/templates/course.mjs';
   const relief=new Image();relief.src='data:image/png;base64,${img}';await relief.decode();
   const stage=new ExplainerStage({id:'visual-v4-map',title:'Route',duration:${spec.end-spec.start},fps:30,chapters:[],events:[]});
