@@ -1,0 +1,9 @@
+{
+  "channel": "doc",
+  "active": "3.2",
+  "voiceDNA": "2.1",
+  "voiceReference": "B",
+  "visualEngine": "4.0",
+  "mapEngine": "5.0",
+  "defaultStyle": "spotlight-map-flyover-wendover-productions-30min"
+}

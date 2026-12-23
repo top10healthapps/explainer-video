@@ -381,6 +381,8 @@ def assemble(project, preview=False, portrait=False):
             dict(**read(project / "quality-report.json"), media=info, frames=audit),
         )
         dna.record(project, preview)
+        import versions
+        versions.record(project,"preview" if preview else "export")
         tmp.rename(final)
     print(final)
 
@@ -400,6 +402,9 @@ if __name__ == "__main__":
         review.require(folder)
         import doc_voice
         doc_voice.verify(folder)
+        if a.action == "plan" and not (folder/"storyboard.json").exists():
+            import versions
+            versions.record(folder,"voice-verified")
     board = folder / "storyboard.json"
     if a.action != "plan":
         visual.render(folder, a.portrait)

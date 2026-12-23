@@ -3,7 +3,7 @@ name: explainer-video
 description: >-
   Replicate the visual styles of 100+ iconic YouTube 3D & animation channels including Vox, Kurzgesagt, Fern, 3Blue1Brown, Johnny Harris, LEMMiNO, Branch Education, OverSimplified, TED-Ed, Hoog and MetaBallStudios in pure Three.js and Canvas code at $0 AI generation cost.
   Choose from 133 deterministic templates across 8 categories, including 32 developer 3D launch styles, CLI demos and Shorts.
-  Includes Wendover Productions 27–33 minute long-form documentary planning, Kokoro and shared footage search.
+  Includes DOC 27–33 minute long-form documentary planning, Kokoro and shared footage search.
   Use for youtube-animation, 3d-explainer videos, faceless documentaries, motion graphics, maps, SaaS product launches and open-source project reels.
   Also use for standalone thumbnails or cover images (缩略图、视频封面), editable text, hook variants, and horizontal or vertical cover art.
   Render 1080p MP4 in 16:9 or 9:16 with neural TTS, captions, Foley, -14 LUFS mastering and automated dual-aspect readcheck QA.
@@ -11,19 +11,23 @@ description: >-
 
 # Explainer Video Studio (`explainer-video`)
 
+**DOC channel resolution.** For any DOC style first run `node core/cli.mjs longform versions` from the resolved skill repository. Read channels/doc/VERSION.json and channels/doc/CHANNEL_DNA.md. DOC owns editorial, review and audio policy. A style controls presentation. Each episode owns the angle, question, structure and ending. The legacy style ID remains valid. Do not use archived versions or channels/references as active instructions. Inspect a project with `node core/cli.mjs longform versions PROJECT` before resuming it.
+
 **DOC Voice DNA v2.1 applies to every DOC style.** Read [channel voice policy](../../channels/doc/VOICE_DNA.md) before narration. Use approved Version B with measured pauses across DOC. Reuse the channel approval while valid. Require a new 60-second approval only for a changed or missing reference. Route all DOC narration through the shared longform voice command. This overrides generic TTS instructions.
 
-**DOC v3.1 takes precedence.** For every DOC style including previews, read channels/wendover-productions/script-review/SCRIPT_REVIEW.md first. Choose A/B/C, write, review and sync, then STOP for separate explicit script approval. Until then prohibit TTS, assets, ImageGen, footage acquisition, storyboarding, rendering and assembly. Apply Wendover storytelling only to its own profile. Visual Engine v4 starts after script approval.
+**DOC policy takes precedence.** For every DOC style including previews, read channels/doc/script-review/SCRIPT_REVIEW.md first. Choose A/B/C, write, review and sync, then STOP for separate explicit script approval. Until then prohibit TTS, assets, ImageGen, footage acquisition, storyboarding, rendering and assembly. Wendover Productions is an optional research reference only. Visual Engine v4 starts after script approval.
+
+**Every DOC video must include a chapter table.** For every concept show time ranges, chapter names and content summaries. Keep the table separate from spoken text. At script review save estimated ranges and after narration replace estimates with measured boundaries. Save both versions in the DOC vault and on the matching Notion video page. Use core/longform/structure.py as documented in channels/doc/script-review/SCRIPT_REVIEW.md. Chapter count and storytelling techniques depend on the subject.
 
 Turn any topic, article, codebase, or voiceover into a broadcast-grade **1080p H.264 MP4 explainer video** drawn 100% in deterministic code (`HTML5 + HiDPI Canvas + SVG + Three.js`) with **$0 image/video generation API cost**.
 
 ## Long-form documentary and shared footage
 
-For every Wendover 30min project apply [Map Engine v5.0](references/map-v5.md) to all map shots, including custom renders. Use the shared channel voice profile and compare a sibilant passage with the previous episode before mastering.
+For the DOC 30min map style apply [Map Engine v5.0](references/map-v5.md) to all map shots, including custom renders. Use the shared channel voice profile and compare a sibilant passage with the previous episode before mastering.
 
-When the user requests `spotlight-map-flyover-wendover-productions-30min` or a 30-minute Wendover documentary, follow [long-form production](references/longform-production.md) first. This route supersedes demo-length defaults and generic voice settings. Apply Channel DNA v3.0. Research and present three distinct Video DNA options, then stop for a choice before writing the script or producing media. Honor an explicit existing choice. Use verified footage, Three.js and disclosed ImageGen illustrations. Use the separate base style for pure code. Complete the full editorial workflow, including QA. Rendering a template alone produces only a preview. Keep the original `spotlight-map-flyover` workflow unchanged for other requests.
+When the user requests `spotlight-map-flyover-wendover-productions-30min` or a 30-minute Wendover documentary, follow [long-form production](references/longform-production.md) first. This route supersedes demo-length defaults and generic voice settings. Use the active DOC policy. Research and present three distinct Video DNA options, then stop for a choice before writing the script or producing media. Honor an explicit existing choice. Use verified footage, Three.js and disclosed ImageGen illustrations. Use the separate base style for pure code. Complete the full editorial workflow, including QA. Rendering a template alone produces only a preview. Keep the original `spotlight-map-flyover` workflow unchanged for other requests.
 
-For the Wendover profile always apply [Visual Engine v4.0](references/visual-engine-v4.md) before planning or rendering. For each 3D shot inspect the relevant installed explainer-video style models and record what was reused. Apply automated rendering and review the results.
+For the DOC map profile always apply [Visual Engine v4.0](references/visual-engine-v4.md) before planning or rendering. For each 3D shot inspect the relevant installed explainer-video style models and record what was reused. Apply automated rendering and review the results.
 
 For any style requesting real footage, use the shared library section of that guide. Resolve the installed skill symlink before locating the repository.
 

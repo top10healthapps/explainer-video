@@ -1,8 +1,8 @@
-# Dark Topographic Spotlight Map · Wendover Productions · 30 min
+# Dark Topographic Spotlight Map · DOC · 30 min
 
 A 27–33 minute documentary profile with a 24-second technical preview. The preview follows a hypothetical noon freight cutoff, switching from two trucks to a clock to a stylized sea chart. The route and timing are illustrative.
 
-For production, follow the longform guide in skills/explainer-video/references/longform-production.md and channels/wendover-productions/CHANNEL_DNA.md. Use the original spotlight-map-flyover for geographic sequences. Draw other shots from verified footage, evidence and purpose-built explanatory scenes. Use 16:9 by default. Reframe the scene natively in portrait.
+For production, follow the longform guide in skills/explainer-video/references/longform-production.md and channels/doc/CHANNEL_DNA.md. Use Map Engine v5 for geographic sequences and the original demo for visual reference. Draw other shots from verified footage, evidence and purpose-built explanatory scenes. Use 16:9 by default. Reframe the scene natively in portrait.
 
 ## Visual Engine v4.0
 
@@ -10,7 +10,7 @@ Read skills/explainer-video/references/visual-engine-v4.md. Inspect related styl
 
 ## Native rendering
 
-Use the physical and map checks in channels/wendover-productions/visual/VISUAL_DNA.md and the duration bands in production-profile.json. Export nativeFps for every generated visual. Simulations also record setting, action, camera and supersample. Map shots distinguish a single location from a moving course. For a journey supply the projected course described in SPOTLIGHT_MAP.md.
+Use the physical and map checks in channels/doc/visual/VISUAL_DNA.md and the duration bands in production-profile.json. Export nativeFps for every generated visual. Simulations also record setting, action, camera and supersample. Map shots distinguish a single location from a moving course. For a journey supply the projected course described in SPOTLIGHT_MAP.md.
 
 Use drawCourse from templates/course.mjs after projecting the terrain and before placing the endpoint labels. Pass a 2D output context, the reviewed row, width and height, and progress from zero to one based on narration time. On a moving camera reproject the full path every frame. Use a different course projection in portrait. The helper renders a cased route with distance-based progress and a moving spotlight. It does not infer a real route from the place names.
 

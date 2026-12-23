@@ -9,7 +9,7 @@ import tempfile
 import terrain
 import map_v5
 
-from settings import ROOT, STYLE, read, footage
+from settings import ROOT, STYLE, read, footage, RELEASE
 
 LOCAL_NODE = ROOT/'.venv/bin/node'
 NODE = os.getenv('EXPLAINER_NODE',str(LOCAL_NODE) if LOCAL_NODE.is_file() else 'node')
@@ -50,7 +50,7 @@ def design(row, beat, index):
     else:
         row.setdefault('mapPurpose','journey')
     row.setdefault('visualMode','auto')
-    row['engineVersion']='4.0'
+    row['engineVersion']=RELEASE['visualEngine']
 
 
 def install():
@@ -154,7 +154,7 @@ def render(folder, portrait=False):
                 if not r.get('geoPoints'):
                     raise ValueError('Map v5 requires WGS84 geoPoints')
                 spec.update(version=5)
-                r['mapEngine']='5.0'
+                r['mapEngine']=RELEASE['mapEngine']
                 validate_map(r)
             for k in ('terrainFile','environmentFile','visualReference'):
                 if r.get(k):

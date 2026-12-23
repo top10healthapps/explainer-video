@@ -1,5 +1,5 @@
 {
-  "channel": "wendover-productions",
+  "channel": "doc",
   "version": "3.0.0",
   "defaultAspect": "16:9",
   "resolution": "1920x1080",
@@ -11,7 +11,7 @@
     "maximumSeconds": 1980
   },
   "script": {
-    "targetWords": 5310,
+    "targetWords": 5250,
     "researchFirst": true,
     "secondaryHook": true,
     "callback": true,

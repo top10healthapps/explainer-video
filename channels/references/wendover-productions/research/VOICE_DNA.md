@@ -1,4 +1,4 @@
-For DOC follow [DOC Voice DNA v2](../doc/VOICE_DNA.md). The guidance below applies only to legacy non-DOC projects.
+For DOC follow [DOC Voice DNA v2](../../../doc/VOICE_DNA.md). The guidance below applies only to legacy non-DOC projects.
 
 # Timing and synthesis
 
