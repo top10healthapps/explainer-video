@@ -1,4 +1,4 @@
-# DOC Voice DNA 2.0
+# DOC Voice DNA 2.1 · Version B
 
 Every DOC style, preview and full episode inherits channels/doc/voice-v2.json. This takes priority over style recommendations, legacy Wendover voice profiles and external TTS options. Use the longform voice command for DOC regardless of visual style. Never substitute an ad hoc TTS script, speaker, cached WAV or master. Keep prior deliverables unchanged until an explicit revision request.
 
@@ -15,3 +15,11 @@ Store approvals and references outside Git on the same mounted DOC voice bank. D
     node core/cli.mjs longform voice "$P/script.txt" "$P"
 
 Use .venv/model.onnx and .venv/voices.bin with the pinned longform requirements. The channel locks the base speed, permits bounded pacing tags and measures actual WPM after synthesis. Revise timing editorially if outside range. Reapprove any script edits. Audition the dry and mastered passages against reference.wav at matched levels before export. Inspect sibilance, loudness and true peak again after music and AAC encoding. Keep the channel receipt and actual settings in voice-profile.json and verify the WAV before assembly.
+
+## Version B delivery
+
+Keep the approved am_michael identity and base speed. Use the punctuation and paragraph targets in voice-v2.json for every DOC style. A question holds for 600 ms, a sentence typically 260 ms and a paragraph 550 ms. Line breaks request at least 350 ms. Never add these durations together. The engine measures quiet intervals around the synthesis joins and adjusts total silence with short fades. It leaves uncertain internal punctuation to Kokoro. Internal matching is approximate. Listen for clipped consonants, especially after commas.
+
+Place [pause=480] after a phrase to set an explicit total in milliseconds. Use [beat], [chapter], [question], [contrast] or [reveal] at transitions. A leading [reveal] also selects reveal pacing. [slow], [rapid] and [emphasis] use bounded pacing rather than pitch changes. Keep cues in the approved script. They are omitted from spoken text and captions. Retain pauses.json for inspection. Inspect captions at transitions as within-sentence timing remains estimated.
+
+The channel reference is New York Version B. Its marked transcript and 19 measured edits live alongside the approved sample in the DOC bank. Those edits describe that excerpt only. Measure each new script independently. Use the reference for comparison without reusing its audio as narration.

@@ -1,8 +1,42 @@
 {
-  "channel":"DOC", "version":"2.0", "engine":"kokoro-onnx",
-  "voice":"am_michael", "lang":"en-us", "speed":1.0,
-  "targetWpm":175, "range":[170,180], "maxPaceChange":0.03,
-  "sampleRate":24000, "highpassHz":70, "compressionRatio":2,
-  "deEssHz":[4800,10000], "maxReductionDb":4.5,
-  "lufs":-14, "truePeak":-1.5
+  "channel": "DOC",
+  "version": "2.1",
+  "engine": "kokoro-onnx",
+  "voice": "am_michael",
+  "lang": "en-us",
+  "speed": 1.0,
+  "targetWpm": 175,
+  "range": [
+    170,
+    180
+  ],
+  "maxPaceChange": 0.03,
+  "sampleRate": 24000,
+  "highpassHz": 70,
+  "compressionRatio": 2,
+  "deEssHz": [
+    4800,
+    10000
+  ],
+  "maxReductionDb": 4.5,
+  "lufs": -14,
+  "truePeak": -1.5,
+  "referenceVersion": "B",
+  "pausesMs": {
+    "comma": 110,
+    "sentence": 260,
+    "question": 600,
+    "exclamation": 300,
+    "colon": 220,
+    "semicolon": 200,
+    "dash": 250,
+    "ellipsis": 500,
+    "line": 350,
+    "paragraph": 550,
+    "chapter": 1000,
+    "opening": 400,
+    "beat": 300,
+    "contrast": 250,
+    "reveal": 450
+  }
 }
