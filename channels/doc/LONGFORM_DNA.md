@@ -1,6 +1,6 @@
 # Duration policy
 
-Target 1,800 seconds including meaningful pauses. Accept 1,620–1,980 seconds. At 177 WPM the initial range is 4,779–5,841 words. Use 5,310 as a planning estimate. Recompute after calibration. No clock padding or stretched audio.
+Target 1,800 seconds including meaningful pauses. Accept 1,620–1,980 seconds. At 175 WPM plan 4,725–5,775 words with a midpoint of 5,250. Recompute after measured narration. No clock padding or stretched audio.
 
 The act table illustrates one possible allocation. Use the approved progression and adjust act count and order to fit evidence.
 

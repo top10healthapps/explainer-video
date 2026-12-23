@@ -889,8 +889,8 @@ Setiap templat mendukung **`16:9`** dan **`9:16`** secara bawaan — klik koleks
       <sub>Inspired by <a href="https://www.youtube.com/@OverSimplified">@OverSimplified</a> (9.71M)</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><img src="../../docs/cards/spotlight-map-flyover-wendover-productions-30min.webp" width="100%" alt="Dark Topographic Spotlight Map · Wendover Productions · 30 min" /></a><br/>
-      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><b>Dark Topographic Spotlight Map · Wendover Productions · 30 min</b></a><br/>
+      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><img src="../../docs/cards/spotlight-map-flyover-wendover-productions-30min.webp" width="100%" alt="Dark Topographic Spotlight Map · DOC · 30 min" /></a><br/>
+      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><b>Dark Topographic Spotlight Map · DOC · 30 min</b></a><br/>
       <sub>Investigate a system through primary evidence, original maps and licensed footage.</sub>
     </td>
   </tr>

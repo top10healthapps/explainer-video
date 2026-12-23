@@ -106,6 +106,8 @@ def main(action, folder, *args):
                 out,
                 ensure_ascii=False,
             )
+        import versions
+        versions.record(folder,"concept-selected")
     elif action == "selected":
         print(json.dumps(require(folder), ensure_ascii=False))
     else:

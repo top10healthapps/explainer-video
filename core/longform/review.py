@@ -31,6 +31,9 @@ def approve(p, key, reply):
         raise ValueError("Explicit approval of current digest required")
     with (p/("approved-"+key+".json")).open("x") as f:
         json.dump(dict(digest=key,reply=reply),f,ensure_ascii=False)
+    import versions
+    versions.record(p,"script-approved")
+
 
 def require(p,script=None):
     key = synced(p)

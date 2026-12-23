@@ -56,6 +56,7 @@ function printHelp() {
 
   STUDIO & ENGINE COMMANDS:
     node core/cli.mjs footage search "ocean waves"   Find local and licensed stock candidates
+    node core/cli.mjs longform versions [dir]        Inspect DOC release and project history
     node core/cli.mjs longform propose dir           Validate and present A/B/C concepts, then wait
     node core/cli.mjs longform select dir A "reply" Record the explicit choice
     node core/cli.mjs longform selected dir          Read approved brief

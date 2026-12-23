@@ -889,8 +889,8 @@ ln -s "$PWD/skills/explainer-video" ~/.codex/skills/explainer-video
       <sub>视觉对标 <a href="https://www.youtube.com/@OverSimplified">@OverSimplified</a>（9.71M 订阅）</sub>
     </td>
     <td width="50%" valign="top">
-      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><img src="../../docs/cards/spotlight-map-flyover-wendover-productions-30min.webp" width="100%" alt="暗黑地形图 · Wendover Productions · 30 分钟" /></a><br/>
-      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><b>暗黑地形图 · Wendover Productions · 30 分钟</b></a><br/>
+      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><img src="../../docs/cards/spotlight-map-flyover-wendover-productions-30min.webp" width="100%" alt="暗黑地形图 · DOC · 30 分钟" /></a><br/>
+      <a href="../../styles/spotlight-map-flyover-wendover-productions-30min/STYLE.md"><b>暗黑地形图 · DOC · 30 分钟</b></a><br/>
       <sub>借助原始资料、原创地图与授权影像讲述系统背后的故事。</sub>
     </td>
   </tr>
