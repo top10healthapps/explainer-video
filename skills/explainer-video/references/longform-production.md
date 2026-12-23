@@ -33,12 +33,14 @@ python3.11 -m venv .venv
 .venv/bin/python -m pip install -r core/longform/requirements.txt
 ```
 
-Skip installed dependencies. Use Kokoro ONNX v1.0 model and matching voices from https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 in .venv/model.onnx and .venv/voices.bin or set KOKORO_MODEL and KOKORO_VOICES. KOKORO_PYTHON and KOKORO_VOICE override the voice interpreter and speaker. Keep the normal engine Python for render checks. On the configured Mac use the available .venv/bin/node when the shell defaults to Node 18, with PATH="$PWD/.venv/bin:$PATH" and EXPLAINER_PYTHON set to the original Python with NumPy, SciPy and Pillow before changing PATH.
+Skip installed dependencies. Use Kokoro ONNX v1.0 model and matching voices from https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0 in .venv/model.onnx and .venv/voices.bin. DOC locks these files and the speaker. KOKORO_PYTHON selects the interpreter. Keep the normal engine Python for render checks. On the configured Mac use the available .venv/bin/node when the shell defaults to Node 18, with PATH="$PWD/.venv/bin:$PATH" and EXPLAINER_PYTHON set to the original Python with NumPy, SciPy and Pillow before changing PATH.
 
 ## Workflow
 
+For all DOC projects follow [Voice DNA v2](../../../channels/doc/VOICE_DNA.md). Require channel sample approval before production voice, including previews.
+
 1. Read channels/wendover-productions/CHANNEL_DNA.md, channels/wendover-productions/V2.md and the referenced editorial guidance. Use the profile from styles/spotlight-map-flyover-wendover-productions-30min/production-profile.json. Work autonomously between the two explicit approval steps. Start visual production only after script approval. Use original content and evidence. No sponsor. Choose a suitable structure. Record open questions, conclusions, sources and editorial decisions in the project folder.
-2. Copy templates/claims.json and templates/review.json from the style into a fresh project folder P. Complete the evidence ledger. Create P/script.txt with optional pacing tags. Target 5,310 words and 27–33 minutes. Confirm all factual claims. Complete the script review, verify Notion sync and wait for explicit approval. Only then run voice. The voice command writes measured speech and an estimated caption track into P. Check calibration, actual WPM and length before editing.
+2. Copy templates/claims.json and templates/review.json from the style into a fresh project folder P. Complete the evidence ledger. Create P/script.txt with optional pacing tags. Target 5,310 words and 27–33 minutes. Confirm all factual claims. Complete the script review, verify Notion sync and wait for explicit approval. Only then run voice. The voice command writes measured speech and an estimated caption track into P. Check channel approval, actual WPM and length before editing.
 3. Plan the board from measured narration. This command refuses to replace an existing board. Keep prior edits when revising narration. Match cues to independent visual beats, set chapter labels, claim references and specific English queries. Split or merge auto-generated rows to vary shot lengths. Every shot has precise start/end seconds and a category. The JSON board is authoritative, the CSV is a planning snapshot.
 
 ```sh
@@ -73,3 +75,5 @@ node core/cli.mjs footage credits --project project-id --out credits
 ```
 
 Search returns a matching indexed asset before requesting providers. Fetch exits 2 when no eligible match is available. For cleared use a single reviewed search-result object, retain provider and URLs and attach reviewed=true, documented license label and license_url evidence. No unattended paid downloads. Search requests are cached for 24 hours. Only short-listed files of up to 512 MiB are fetched. Cache, thumbnails, SQLite, usage and credit records stay on the selected drive. The library is private to the editor.
+
+Apply [Map Engine v5.0](map-v5.md) before planning geographic shots and during render review.
