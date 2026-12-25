@@ -80,4 +80,4 @@ node core/cli.mjs footage credits --project project-id --out credits
 
 Search returns a matching indexed asset before requesting providers. Fetch exits 2 when no eligible match is available. For cleared use a single reviewed search-result object, retain provider and URLs and attach reviewed=true, documented license label and license_url evidence. No unattended paid downloads. Search requests are cached for 24 hours. Only short-listed files of up to 512 MiB are fetched. Cache, thumbnails, SQLite, usage and credit records stay on the selected drive. The library is private to the editor.
 
-Apply [Map Engine v5.0](map-v5.md) before planning geographic shots and during render review.
+Apply [Map styles](map-styles.md) before planning geographic shots and during render review.

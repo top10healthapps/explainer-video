@@ -23,7 +23,7 @@ Turn any topic, article, codebase, or voiceover into a broadcast-grade **1080p H
 
 ## Long-form documentary and shared footage
 
-For the DOC 30min map style apply [Map Engine v5.0](references/map-v5.md) to all map shots, including custom renders. Use the shared channel voice profile and compare a sibilant passage with the previous episode before mastering.
+For DOC build every map shot from one of the repo's own map styles, following [Map styles](references/map-styles.md). Map Engine v5.0 is retired. Use the shared channel voice profile and compare a sibilant passage with the previous episode before mastering.
 
 When the user requests `spotlight-map-flyover-wendover-productions-30min` or a 30-minute Wendover documentary, follow [long-form production](references/longform-production.md) first. This route supersedes demo-length defaults and generic voice settings. Use the active DOC policy. Research and present three distinct Video DNA options, then stop for a choice before writing the script or producing media. Honor an explicit existing choice. Use verified footage, Three.js and disclosed ImageGen illustrations. Use the separate base style for pure code. Complete the full editorial workflow, including QA. Rendering a template alone produces only a preview. Keep the original `spotlight-map-flyover` workflow unchanged for other requests.
 

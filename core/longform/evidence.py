@@ -4,7 +4,7 @@ from collections import Counter
 from datetime import date
 from hashlib import sha256
 from urllib.parse import urlsplit
-from settings import production, routes
+from settings import production, routes, MAP_STYLES
 from math import cos, pi
 import re
 from statistics import median
@@ -144,6 +144,10 @@ def audit(rows, claims, assets, root, preview, today=None):
             errors.append(tag + "missing illustration provenance")
         if kind in MAP and not (r.get("terrainSource") and r.get("spotlightTarget")):
             errors.append(tag + "missing relief or spotlight brief")
+        if kind in MAP and r.get("mapEngine") != "5.0" and not (
+            r.get("mapStyle") in MAP_STYLES and r.get("sceneSource")
+        ):
+            errors.append(tag + "map shot needs a repo mapStyle and sceneSource")
         if kind == "simulation" and not r.get("sceneSource"):
             errors.append(tag + "missing scene source")
         if r.get("map_required") is not (kind in MAP):
