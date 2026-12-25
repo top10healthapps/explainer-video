@@ -24,7 +24,8 @@ def generate(script, dest, audition=False):
             a, r = synth(row['text'], row['pace'])
             if r != sr or len(a) == 0 or np.max(np.abs(a)) < 0.001:
                 raise ValueError("Invalid voice output")
-            if audition and wav.tell()+len(a)>60*sr:
+            # Reserve room for the pauses prosody.apply inserts (about 60% of the targets is new silence), so a faster base speed still fits in 60 s.
+            if audition and wav.tell()+len(a)+sum(r['pause'] for r in rows)*sr*6//10000>60*sr:
                 break
             wav.write(a)
             row['endFrame']=wav.tell()
