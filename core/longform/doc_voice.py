@@ -86,11 +86,12 @@ def audition(project):
     import tempfile
     from voice import generate
     BANK.mkdir(parents=True,exist_ok=True)
-    folder = Path(tempfile.mkdtemp(prefix='v2.1-'+key[:8]+'-',dir=BANK))
+    folder = Path(tempfile.mkdtemp(prefix='v'+CFG['version']+'-'+key[:8]+'-',dir=BANK))
     rows = generate(project/'script.txt',folder,True)
     words = sum(len(row['text'].split()) for row in rows)
     seconds = rows[-1]['endFrame']/CFG['sampleRate']
-    if not CFG['range'][0]<=words<=CFG['range'][1] or seconds<57:
+    lo,hi = CFG.get('auditionRange',CFG['range'])
+    if not lo<=words<=hi or seconds<57:
         raise ValueError('Choose a representative 57–60 second excerpt')
     mp3 = folder/'DOC-Voice-v2-60s.mp3'
     subprocess.run(['ffmpeg','-v','error','-y','-i',str(folder/'reference.wav'),'-b:a','160k',str(mp3)],check=True)

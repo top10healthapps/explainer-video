@@ -1,14 +1,18 @@
 {
   "channel": "DOC",
-  "version": "2.1",
+  "version": "2.2",
   "engine": "kokoro-onnx",
   "voice": "am_michael",
   "lang": "en-us",
-  "speed": 1.0,
+  "speed": 1.15,
   "targetWpm": 175,
   "range": [
     170,
     180
+  ],
+  "auditionRange": [
+    165,
+    195
   ],
   "maxPaceChange": 0.03,
   "sampleRate": 24000,

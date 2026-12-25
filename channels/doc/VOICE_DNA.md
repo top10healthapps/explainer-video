@@ -1,4 +1,4 @@
-# DOC Voice DNA 2.1 · Version B
+# DOC Voice DNA 2.2 · Version B
 
 Every DOC style, preview and full episode inherits channels/doc/voice-v2.json. This takes priority over style recommendations, legacy Wendover voice profiles and external TTS options. Use the longform voice command for DOC regardless of visual style. Never substitute an ad hoc TTS script, speaker, cached WAV or master. Keep prior deliverables unchanged until an explicit revision request.
 
@@ -18,7 +18,7 @@ Use .venv/model.onnx and .venv/voices.bin with the pinned longform requirements.
 
 ## Version B delivery
 
-Keep the approved am_michael identity and base speed. Use the punctuation and paragraph targets in voice-v2.json for every DOC style. A question holds for 600 ms, a sentence typically 260 ms and a paragraph 550 ms. Line breaks request at least 350 ms. Never add these durations together. The engine measures quiet intervals around the synthesis joins and adjusts total silence with short fades. It leaves uncertain internal punctuation to Kokoro. Internal matching is approximate. Listen for clipped consonants, especially after commas.
+Keep the approved am_michael identity and base speed. Profile 2.2 sets the base speed to 1.15 (owner decision, 2026-12-24, after DOC 4 measured 162.5 WPM and 34:37 at speed 1.0 with an approved script that must not change). Kokoro speed is not linear: 1.15 shortens spoken time by about 9%. The 60-second audition accepts auditionRange in voice-v2.json because an opening without numerals reads faster than the film average; the full-film range stays 170–180. Use the punctuation and paragraph targets in voice-v2.json for every DOC style. A question holds for 600 ms, a sentence typically 260 ms and a paragraph 550 ms. Line breaks request at least 350 ms. Never add these durations together. The engine measures quiet intervals around the synthesis joins and adjusts total silence with short fades. It leaves uncertain internal punctuation to Kokoro. Internal matching is approximate. Listen for clipped consonants, especially after commas.
 
 Place [pause=480] after a phrase to set an explicit total in milliseconds. Use [beat], [chapter], [question], [contrast] or [reveal] at transitions. A leading [reveal] also selects reveal pacing. [slow], [rapid] and [emphasis] use bounded pacing rather than pitch changes. Keep cues in the approved script. They are omitted from spoken text and captions. Retain pauses.json for inspection. Inspect captions at transitions as within-sentence timing remains estimated.
 

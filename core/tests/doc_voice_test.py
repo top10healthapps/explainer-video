@@ -19,9 +19,9 @@ class DocVoice(unittest.TestCase):
         with patch.dict('os.environ',KOKORO_VOICE='another'):
             with self.assertRaisesRegex(ValueError,'override'):
                 dv.identity()
-        self.assertEqual(dv.speed('normal'),1)
+        self.assertEqual(dv.speed('normal'),dv.CFG['speed'])
         for tag in dv.pacing:
-            self.assertTrue(.97<=dv.speed(tag)<=1.03)
+            self.assertTrue(.97<=dv.speed(tag)/dv.CFG['speed']<=1.03)
 
     def test_binding(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(dv,'BANK',Path(tmp)), patch.object(dv,'identity',return_value=dv.CFG):
