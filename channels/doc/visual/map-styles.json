@@ -1,0 +1,100 @@
+{
+  "version": "1.0",
+  "styles": [
+    {
+      "id": "spotlight-map-flyover",
+      "look": "Dark 3D island relief, lit shelves, moving light, vessel",
+      "use": "islands, ports, short sea legs, coastal approaches"
+    },
+    {
+      "id": "3d-globe-network",
+      "look": "3D globe with great-circle arcs",
+      "use": "ocean crossings, comparative distance, global networks"
+    },
+    {
+      "id": "geopolitics-chokepoint",
+      "look": "Raised relief with depth contours and shipping lanes",
+      "use": "straits, canals, sea lanes"
+    },
+    {
+      "id": "ops-room-track",
+      "look": "Dark sea chart with timed vessel and aircraft tracks",
+      "use": "timed movements between nearby coasts"
+    },
+    {
+      "id": "empire-territory-timelapse",
+      "look": "Extruded country with hubs and arcs",
+      "use": "domestic networks, coverage growth"
+    },
+    {
+      "id": "border-microcartography",
+      "look": "Satellite-toned flat map with magnifier inset",
+      "use": "small territories, enclaves, size comparison"
+    },
+    {
+      "id": "vox-halftone",
+      "look": "Editorial halftone and flat city map",
+      "use": "districts, urban form"
+    },
+    {
+      "id": "naval-convoy-chart",
+      "look": "Period nautical chart",
+      "use": "historical convoys"
+    },
+    {
+      "id": "aviation-blackbox-radar",
+      "look": "Radar scope and flight track",
+      "use": "flight paths, incident timelines"
+    },
+    {
+      "id": "geo-puzzle-diagram",
+      "look": "Cutaway terrain diagram",
+      "use": "shoreline change, geology"
+    },
+    {
+      "id": "battle-map-tactics",
+      "look": "Tactical battle map",
+      "use": "formations, manoeuvres"
+    },
+    {
+      "id": "polity-year-morph",
+      "look": "Year-by-year political atlas",
+      "use": "changing borders by year"
+    },
+    {
+      "id": "nation-animated-chronicle",
+      "look": "Animated national chronicle",
+      "use": "one country's borders through time"
+    },
+    {
+      "id": "rise-fall-map-essay",
+      "look": "Bold flat history map with characters",
+      "use": "territorial deals, diplomacy"
+    },
+    {
+      "id": "ancient-civ-mapboard",
+      "look": "Ancient civilization mapboard",
+      "use": "ancient migrations and settlements"
+    },
+    {
+      "id": "bazbattles-war-parchment",
+      "look": "Parchment battle map",
+      "use": "campaign histories"
+    },
+    {
+      "id": "eastory-frontline-map",
+      "look": "Animated frontline map",
+      "use": "front movements"
+    },
+    {
+      "id": "geohistory-map-chronicle",
+      "look": "Flat atlas and border timelapse",
+      "use": "border changes"
+    },
+    {
+      "id": "oversimplified-history-stage",
+      "look": "Comic character and map history",
+      "use": "light history"
+    }
+  ]
+}

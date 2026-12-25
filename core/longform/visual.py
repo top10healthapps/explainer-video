@@ -114,6 +114,9 @@ def render(folder, portrait=False):
             continue  # Preserve hand-authored footage.
         design(r,dict(r),ix)
         try:
+            if r['kind'] in ('map','globe','route') and not (r.get('mapEngine')=='5.0' and r.get('visualKey')):
+                raise ValueError('Map Engine v5 is retired. Author this shot from a repo map style: '
+                                 'set mapStyle, sceneSource and visualMode manual')
             if r['kind'] in ('map','globe','route') and r.get('geoPoints'):
                 root=root or install()
                 map_v5.prepare(r,folder,root,portrait)

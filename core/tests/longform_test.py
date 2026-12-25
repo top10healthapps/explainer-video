@@ -201,6 +201,23 @@ class TestDocumentary(unittest.TestCase):
         self.assertIn("Shot 2 missing illustration provenance", errors)
         self.assertIn("Typography over budget", errors)
 
+    def test_map_style_rule(self):
+        base = dict.fromkeys(prod.evidence.FIELDS, "description")
+        base.update(kind="map", layout="m", map_required=True, preferred_media="map",
+                    text="narration", claims=[], terrainSource="source", spotlightTarget="Port")
+        rows = [
+            dict(base, id=0, start=0, end=1),
+            dict(base, id=1, start=1, end=2, layout="n", mapStyle="unknown", sceneSource="scene.js"),
+            dict(base, id=2, start=2, end=3, layout="o", mapStyle="spotlight-map-flyover", sceneSource="scene.js"),
+            dict(base, id=3, start=3, end=4, layout="p", mapEngine="5.0"),
+        ]
+        errors = prod.evidence.audit(rows, {}, {}, Path("."), True)["errors"]
+        need = " map shot needs a repo mapStyle and sceneSource"
+        self.assertIn("Shot 0" + need, errors)
+        self.assertIn("Shot 1" + need, errors)
+        self.assertNotIn("Shot 2" + need, errors)
+        self.assertNotIn("Shot 3" + need, errors)
+
     def test_program_gate(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td)
@@ -325,7 +342,8 @@ class TestDocumentary(unittest.TestCase):
                     claims=list(claims),
                 )
                 rows.append(r)
-            rows[1].update(terrainSource="DEM", spotlightTarget="terminal")
+            rows[1].update(terrainSource="DEM", spotlightTarget="terminal",
+                           mapStyle="spotlight-map-flyover", sceneSource="scene.js")
             rows[2]["sceneSource"] = "scene.js"
             rows[3].update(generatedBy="ImageGen", prompt="yard")
             rows[0]["asset"] = key
