@@ -5,5 +5,6 @@
   "voiceReference": "B",
   "visualEngine": "4.0",
   "mapEngine": "5.0",
-  "defaultStyle": "spotlight-map-flyover-wendover-productions-30min"
+  "defaultStyle": "spotlight-map-flyover-wendover-productions-30min",
+  "mapStyles": "1.0"
 }

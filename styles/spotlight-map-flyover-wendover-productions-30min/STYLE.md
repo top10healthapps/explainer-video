@@ -2,7 +2,7 @@
 
 A 27–33 minute documentary profile with a 24-second technical preview. The preview follows a hypothetical noon freight cutoff, switching from two trucks to a clock to a stylized sea chart. The route and timing are illustrative.
 
-For production, follow the longform guide in skills/explainer-video/references/longform-production.md and channels/doc/CHANNEL_DNA.md. Use Map Engine v5 for geographic sequences and the original demo for visual reference. Draw other shots from verified footage, evidence and purpose-built explanatory scenes. Use 16:9 by default. Reframe the scene natively in portrait.
+For production, follow the longform guide in skills/explainer-video/references/longform-production.md and channels/doc/CHANNEL_DNA.md. Build geographic sequences from the original spotlight demo and the other repo map styles, as set out in the map styles guide. Draw other shots from verified footage, evidence and purpose-built explanatory scenes. Use 16:9 by default. Reframe the scene natively in portrait.
 
 ## Visual Engine v4.0
 
@@ -16,4 +16,4 @@ Use drawCourse from templates/course.mjs after projecting the terrain and before
 
 For a physical shot, import referenceScene from templates/reference-scene.mjs in a local Node build script. Pass title, duration, setup and frame. The last two are trusted JavaScript strings for scene construction and the per-frame body with t and st. A short open-water check can use a duration of 4 and a frame body of `coastalShot(t,st,false);`. The helper supplies the original sky, lights, water and renderer. Adapt the geometry and framing to the real subject, render both aspects for inspection and apply the full-film motion checks before assembly.
 
-For map scenes follow [Map Engine v5.0](../../skills/explainer-video/references/map-v5.md). Keep the existing overall map allocation.
+For map scenes follow [Map styles](../../skills/explainer-video/references/map-styles.md). Keep the existing overall map allocation.
