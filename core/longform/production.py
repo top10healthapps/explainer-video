@@ -141,8 +141,8 @@ def check(project, preview=False):
     errors = []
     try:
         if (project/'doc.json').exists():
-            import doc_voice
-            doc_voice.verify(project)
+            import voice_exception
+            voice_exception.verify(project)
         dna.require(project)
     except (OSError, ValueError) as exc:
         errors.append(str(exc))
@@ -154,9 +154,8 @@ def check(project, preview=False):
         and not cfg["minimumSeconds"] <= v["seconds"] <= cfg["maximumSeconds"]
     ):
         errors.append("Narration outside 27–33 minutes")
-    import doc_voice as _dv
-    if not preview and not (voice["range"][0] <= v["wpm"] <= voice["range"][1]
-                            or _dv.wpm_allowed(project, v)):
+    import voice_exception
+    if not preview and not voice_exception.allowed(project, v):
         errors.append("Recalibrate narration")
     with wave.open(str(project / "narration.wav")) as audio:
         if abs(audio.getnframes() / audio.getframerate() - v["seconds"]) > 0.05:
@@ -402,8 +401,8 @@ if __name__ == "__main__":
         dna.require(folder)
         import review
         review.require(folder)
-        import doc_voice
-        doc_voice.verify(folder)
+        import voice_exception
+        voice_exception.verify(folder)
         if a.action == "plan" and not (folder/"storyboard.json").exists():
             import versions
             versions.record(folder,"voice-verified")

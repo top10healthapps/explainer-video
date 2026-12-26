@@ -23,19 +23,6 @@ class DocVoice(unittest.TestCase):
         for tag in dv.pacing:
             self.assertTrue(.97<=dv.speed(tag)<=1.03)
 
-    def test_exception(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            p=Path(tmp)
-            result=dict(wpm=158.5,wavSHA='wav',scriptSHA='script')
-            self.assertFalse(dv.wpm_allowed(p,result))
-            (p/'voice-exception.json').write_text(json.dumps(dict(reply='',wavSHA='wav',scriptSHA='script')))
-            self.assertFalse(dv.wpm_allowed(p,result))
-            (p/'voice-exception.json').write_text(json.dumps(dict(reply='owner',wavSHA='other',scriptSHA='script')))
-            self.assertFalse(dv.wpm_allowed(p,result))
-            (p/'voice-exception.json').write_text(json.dumps(dict(reply='owner',wavSHA='wav',scriptSHA='script')))
-            self.assertTrue(dv.wpm_allowed(p,result))
-            self.assertTrue(dv.wpm_allowed(Path(tmp)/'none',dict(wpm=175)))
-
     def test_binding(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(dv,'BANK',Path(tmp)), patch.object(dv,'identity',return_value=dv.CFG):
             p=Path(tmp)/'fixture'
