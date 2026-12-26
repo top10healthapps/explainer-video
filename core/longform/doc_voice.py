@@ -91,7 +91,9 @@ def audition(project):
     words = sum(len(row['text'].split()) for row in rows)
     seconds = rows[-1]['endFrame']/CFG['sampleRate']
     lo,hi = CFG.get('auditionRange',CFG['range'])
-    if not lo<=words<=hi or seconds<57:
+    # generate() stops early to reserve about 60% of the pause targets for prosody.apply, so count that reserve toward the 57 s minimum.
+    reserve = sum(r['pause'] for r in rows)*0.6/1000
+    if not lo<=words<=hi or seconds+reserve<57:
         raise ValueError('Choose a representative 57–60 second excerpt')
     mp3 = folder/'DOC-Voice-v2-60s.mp3'
     subprocess.run(['ffmpeg','-v','error','-y','-i',str(folder/'reference.wav'),'-b:a','160k',str(mp3)],check=True)
