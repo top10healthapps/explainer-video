@@ -129,13 +129,27 @@ def require():
     return validate(BANK/receipt['folder'],sample)
 
 
+def wpm_allowed(project, result):
+    """Channel range, or an owner exception bound to this exact narration and script."""
+    low, high = CFG['range']
+    if low <= result['wpm'] <= high:
+        return True
+    path = Path(project)/'voice-exception.json'
+    if not path.is_file():
+        return False
+    exception = read(path)
+    return (bool(str(exception.get('reply', '')).strip())
+            and exception.get('wavSHA') == result.get('wavSHA')
+            and exception.get('scriptSHA') == result.get('scriptSHA'))
+
+
 def verify(project):
     record = require()
     result = read(project/'voice-profile.json')
     if (result.get('docVoice')!=record or result.get('voice')!=CFG['voice']
             or result.get('wavSHA')!=digest(project/'narration.wav')
             or (project/'voice-digest').read_text().strip()!=result.get('scriptSHA')
-            or not CFG['range'][0]<=result['wpm']<=CFG['range'][1]):
+            or not wpm_allowed(project,result)):
         raise ValueError('DOC voice mismatch or out of range. Review narration before assembly.')
 
 

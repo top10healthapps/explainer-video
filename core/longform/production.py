@@ -154,7 +154,9 @@ def check(project, preview=False):
         and not cfg["minimumSeconds"] <= v["seconds"] <= cfg["maximumSeconds"]
     ):
         errors.append("Narration outside 27–33 minutes")
-    if not preview and not voice["range"][0] <= v["wpm"] <= voice["range"][1]:
+    import doc_voice as _dv
+    if not preview and not (voice["range"][0] <= v["wpm"] <= voice["range"][1]
+                            or _dv.wpm_allowed(project, v)):
         errors.append("Recalibrate narration")
     with wave.open(str(project / "narration.wav")) as audio:
         if abs(audio.getnframes() / audio.getframerate() - v["seconds"]) > 0.05:

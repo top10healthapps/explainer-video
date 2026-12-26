@@ -94,7 +94,7 @@ def render(script, dest):
         captionTiming="estimated within spoken segments",
     )
     (dest / "voice-profile.json").write_text(json.dumps(result, indent=2))
-    if not doc.CFG["range"][0] <= result["wpm"] <= doc.CFG["range"][1]:
+    if not doc.wpm_allowed(dest, result):
         raise ValueError("DOC timing outside range. Review script without changing voice.")
     (dest/"voice-digest").write_text(key)
     print(json.dumps(result))

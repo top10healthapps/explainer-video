@@ -23,3 +23,7 @@ Keep the approved am_michael identity and base speed. Use the punctuation and pa
 Place [pause=480] after a phrase to set an explicit total in milliseconds. Use [beat], [chapter], [question], [contrast] or [reveal] at transitions. A leading [reveal] also selects reveal pacing. [slow], [rapid] and [emphasis] use bounded pacing rather than pitch changes. Keep cues in the approved script. They are omitted from spoken text and captions. Retain pauses.json for inspection. Inspect captions at transitions as within-sentence timing remains estimated.
 
 The channel reference is New York Version B. Its marked transcript and 19 measured edits live alongside the approved sample in the DOC bank. Those edits describe that excerpt only. Measure each new script independently. Use the reference for comparison without reusing its audio as narration.
+
+## Per-episode WPM exception
+
+The 170–180 WPM range was calibrated on one 60-second sample with about 1.48 syllables per word. A script with denser vocabulary or many spelled-out numbers reads below that range at the same speaking rate. When the owner accepts such a narration, save `voice-exception.json` in the project with the owner's verbatim reply, the narration's `wavSHA` and the approved `scriptSHA`. Voice, verify and production checks then accept that exact WAV only. Any script or audio change voids it. The channel range and speed stay unchanged.
