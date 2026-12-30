@@ -61,7 +61,7 @@ node core/cli.mjs longform qa "$P"
 node core/build-film.mjs spotlight-map-flyover-wendover-productions-30min --project "$P"
 ```
 
-The equivalent assembler command is node core/cli.mjs longform assemble "$P". Add --portrait for native portrait assets. The explicit --preview option exports only preview.mp4 and skips full-length editorial gates. Do not use it to pass final QA. The assembler checks clips, normalizes frame dimensions, muxes captions, ducks music and exports outputs/documentary.mp4. Local footage use generates attribution files. Add separately sourced visuals and audio to credits as needed.
+The equivalent assembler command is node core/cli.mjs longform assemble "$P". Add --portrait for native portrait assets. The explicit --preview option exports only preview.mp4 and skips full-length editorial gates. Do not use it to pass final QA. The assembler checks clips, normalizes frame dimensions, muxes captions, ducks music and exports outputs/documentary.mp4. For DOC this is a staging file. Automatically complete [DOC final storage and cleanup](doc-final.md) after final QA. Local footage use generates attribution files. Add separately sourced visuals and audio to credits as needed.
 
 ## Shared footage for any style
 

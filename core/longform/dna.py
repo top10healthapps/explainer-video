@@ -61,7 +61,11 @@ def record(folder, preview):
     c = require(folder)
     if preview:
         return
-    root = history()
+    # Keep the render and its DNA together through final delivery.
+    root = Path(folder)
+    custom = os.getenv("VIDEO_DNA_HISTORY")
+    if custom and history().resolve() != Path("/Volumes/Extreme SSD/YOUTUBE/HP CHANNELS/DOC").resolve():
+        root = history()
     if str(root).startswith("/Volumes/") and not Path(*root.parts[:3]).is_mount():
         raise ValueError("History volume unavailable")
     root.mkdir(parents=True, exist_ok=True)
@@ -74,7 +78,10 @@ def record(folder, preview):
 def main(action, folder, *args):
     if action == "propose":
         data = options(folder)
-        past = [read(p) for p in history().glob("video-dna-*.json")]
+        root = history()
+        paths = list(root.glob("video-dna-*.json"))
+        paths.extend(root.glob("_rendered_source/DOC*/video-dna-*.json"))
+        past = [read(p) for p in {p.name: p for p in paths}.values()]
         print(
             json.dumps(
                 {
