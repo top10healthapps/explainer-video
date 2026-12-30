@@ -174,9 +174,11 @@ class TestDocumentary(unittest.TestCase):
             with patch.object(dna, "history", return_value=p / "history"):
                 dna.record(p, True)
                 self.assertFalse((p / "history").exists())
+                self.assertFalse(list(p.glob("video-dna-*.json")))
                 dna.record(p, False)
+                self.assertFalse((p / "history").exists())
                 self.assertEqual(
-                    json.loads(next((p / "history").glob("*.json")).read_text()),
+                    json.loads(next(p.glob("video-dna-*.json")).read_text()),
                     data["B"],
                 )
 
